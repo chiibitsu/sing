@@ -1,0 +1,8 @@
+case,rise_percent,runs,median_signings_before_freeze,median_top_value,median_lowest_value
+"6 players, all with a video clip (615, the plan)",25,300,72,1850,947
+"6 players at 600 (invite variant, before any invite)",25,300,70,1850,947
+3 video + 2 audio + 1 no clip,25,300,66,1480,947
+"6 players, all audio (500)",25,300,65,1480,757
+"6 players, no clips (250)",25,300,46,757,387
+"10 players, mixed",25,300,112,1480,947
+"3 players, all video",25,300,31,1480,605

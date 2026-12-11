@@ -1,0 +1,5 @@
+war,limit_seconds,runs,median_signings,median_blocked_attempts,median_duration_seconds,median_final_price_paid
+two humans,0,500,9,0,47,605
+two humans,5,500,9,0,47,605
+human vs script,0,500,9,0,26,605
+human vs script,5,500,9,5,29,605

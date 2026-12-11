@@ -1,0 +1,7 @@
+rise_percent,players,start_coins,runs,median_signings_before_freeze,median_top_value,median_lowest_value,profit_on_first_outbid,signings_for_one_singer_to_pass_615
+10,6,615,300,150,1355,924,5,19
+15,6,615,300,108,1677,957,7,13
+20,6,615,300,86,1864,1078,10,10
+25,6,615,300,72,1850,947,12,9
+33,6,615,300,56,1744,985,16,7
+50,6,615,300,40,1713,1142,25,5
