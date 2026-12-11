@@ -42,7 +42,7 @@ I built this in a timed two hours. These are the plain facts.
 This is small but full stack, which is the brief.
 
 - Replacing a clip in one step is cut. You delete and upload again. The changelog logs the cut.
-- The password reset link must be opened in the same browser that asked for it. It was added in the last twenty minutes, after a real person forgot theirs.
+- Password reset was added in the last twenty minutes, after a real person forgot theirs. I tested it once. Opening the emailed link in a different browser from the one that asked for it was not tested, and by design it may send you to sign in instead.
 - Clip length (30 seconds) is checked in the browser only. The storage bucket limits size (50 MB) and type (MP4, WebM, MOV), not length.
 - Not built, and left as Coulds in the plan: audio-only clips, a location filter on the board, public signing history on each profile, invite a friend, a message to me when someone joins.
 - No end-to-end robot tests of the live site. That level was left out on purpose.
@@ -184,7 +184,7 @@ Made during the build:
 ## Where this goes next
 
 - Replace a clip in one step.
-- Make the password reset link work from any browser.
+- Test the password reset link from a different browser and device, and fix it if it fails.
 - A welcome email.
 - A "book me" link or contact on a profile. Today it is a line of text.
 - More design work. The front page and onboarding were redone once during the build, from testing on the live site.
