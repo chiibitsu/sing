@@ -1,0 +1,187 @@
+
+> sing@0.2.0 test:db
+> vitest run tests/db
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /Users/chii/Workbench/sing
+
+stdout | tests/db/signing.test.ts
+cleanup: 0 @sing.test users left in the database
+
+ ❯ tests/db/signing.test.ts (14 tests | 10 failed) 9399ms
+   ❯ signing a singer (13)
+     × the worked example: Ana discovers Maya, then Ben outbids Ana 579ms
+     × 1. you cannot sign yourself 349ms
+     × 2. you cannot re-sign someone you already hold 418ms
+     × 3. you cannot spend more coins than you have, and you are told how many more you need 360ms
+     × 4. you cannot sign faster than once every 5 seconds 445ms
+     × 6. a made-up price is not charged, and the answer says the real price 420ms
+     × 10. you cannot sign while logged out 353ms
+     × a singer who does not exist cannot be signed 278ms
+     × every signing writes ledger rows that add up to the price, and the database agrees with lib/coins.ts over a chain of signings 731ms
+   ❯ the race (1)
+     × 11. two signings of the same singer at the same moment, 20 times: one winner each time, no coins made or lost 1719ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/db/signing.test.ts > signing a singer > the worked example: Ana discovers Maya, then Ben outbids Ana
+error: function public.sign_singer(uuid, bigint) does not exist
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ tests/db/helpers.ts:117:22
+    115| ): Promise<SignAnswer> {
+    116|   return actAs(db, who, async () => {
+    117|     const { rows } = await db.query(
+       |                      ^
+    118|       "select public.sign_singer($1::uuid, $2::bigint) as answer",
+    119|       [singer, seenPrice],
+ ❯ actAs tests/db/helpers.ts:87:17
+ ❯ tests/db/signing.test.ts:63:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/db/signing.test.ts > signing a singer > 1. you cannot sign yourself
+error: function public.sign_singer(uuid, bigint) does not exist
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ tests/db/helpers.ts:117:22
+    115| ): Promise<SignAnswer> {
+    116|   return actAs(db, who, async () => {
+    117|     const { rows } = await db.query(
+       |                      ^
+    118|       "select public.sign_singer($1::uuid, $2::bigint) as answer",
+    119|       [singer, seenPrice],
+ ❯ actAs tests/db/helpers.ts:87:17
+ ❯ tests/db/signing.test.ts:94:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/db/signing.test.ts > signing a singer > 2. you cannot re-sign someone you already hold
+error: function public.sign_singer(uuid, bigint) does not exist
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ tests/db/helpers.ts:117:22
+    115| ): Promise<SignAnswer> {
+    116|   return actAs(db, who, async () => {
+    117|     const { rows } = await db.query(
+       |                      ^
+    118|       "select public.sign_singer($1::uuid, $2::bigint) as answer",
+    119|       [singer, seenPrice],
+ ❯ actAs tests/db/helpers.ts:87:17
+ ❯ tests/db/signing.test.ts:103:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/db/signing.test.ts > signing a singer > 3. you cannot spend more coins than you have, and you are told how many more you need
+error: function public.sign_singer(uuid, bigint) does not exist
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ tests/db/helpers.ts:117:22
+    115| ): Promise<SignAnswer> {
+    116|   return actAs(db, who, async () => {
+    117|     const { rows } = await db.query(
+       |                      ^
+    118|       "select public.sign_singer($1::uuid, $2::bigint) as answer",
+    119|       [singer, seenPrice],
+ ❯ actAs tests/db/helpers.ts:87:17
+ ❯ tests/db/signing.test.ts:117:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/db/signing.test.ts > signing a singer > 4. you cannot sign faster than once every 5 seconds
+error: function public.sign_singer(uuid, bigint) does not exist
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ tests/db/helpers.ts:117:22
+    115| ): Promise<SignAnswer> {
+    116|   return actAs(db, who, async () => {
+    117|     const { rows } = await db.query(
+       |                      ^
+    118|       "select public.sign_singer($1::uuid, $2::bigint) as answer",
+    119|       [singer, seenPrice],
+ ❯ actAs tests/db/helpers.ts:87:17
+ ❯ tests/db/signing.test.ts:129:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/db/signing.test.ts > signing a singer > 6. a made-up price is not charged, and the answer says the real price
+error: function public.sign_singer(uuid, bigint) does not exist
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ tests/db/helpers.ts:117:22
+    115| ): Promise<SignAnswer> {
+    116|   return actAs(db, who, async () => {
+    117|     const { rows } = await db.query(
+       |                      ^
+    118|       "select public.sign_singer($1::uuid, $2::bigint) as answer",
+    119|       [singer, seenPrice],
+ ❯ actAs tests/db/helpers.ts:87:17
+ ❯ tests/db/signing.test.ts:169:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/db/signing.test.ts > signing a singer > 10. you cannot sign while logged out
+AssertionError: expected '42883' to be '42501' // Object.is equality
+
+Expected: "42501"
+Received: "42883"
+
+ ❯ tests/db/signing.test.ts:241:30
+    239|       expect(loggedOut).toMatchObject({ ok: false, code: "not_signed_i…
+    240|     } else {
+    241|       expect(loggedOut.code).toBe("42501"); // "permission denied"
+       |                              ^
+    242|     }
+    243|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/db/signing.test.ts > signing a singer > a singer who does not exist cannot be signed
+error: function public.sign_singer(uuid, bigint) does not exist
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ tests/db/helpers.ts:117:22
+    115| ): Promise<SignAnswer> {
+    116|   return actAs(db, who, async () => {
+    117|     const { rows } = await db.query(
+       |                      ^
+    118|       "select public.sign_singer($1::uuid, $2::bigint) as answer",
+    119|       [singer, seenPrice],
+ ❯ actAs tests/db/helpers.ts:87:17
+ ❯ tests/db/signing.test.ts:251:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/db/signing.test.ts > signing a singer > every signing writes ledger rows that add up to the price, and the database agrees with lib/coins.ts over a chain of signings
+error: function public.sign_singer(uuid, bigint) does not exist
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ tests/db/helpers.ts:117:22
+    115| ): Promise<SignAnswer> {
+    116|   return actAs(db, who, async () => {
+    117|     const { rows } = await db.query(
+       |                      ^
+    118|       "select public.sign_singer($1::uuid, $2::bigint) as answer",
+    119|       [singer, seenPrice],
+ ❯ actAs tests/db/helpers.ts:87:17
+ ❯ tests/db/signing.test.ts:276:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/db/signing.test.ts > the race > 11. two signings of the same singer at the same moment, 20 times: one winner each time, no coins made or lost
+error: function public.sign_singer(uuid, bigint) does not exist
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ tests/db/helpers.ts:117:22
+    115| ): Promise<SignAnswer> {
+    116|   return actAs(db, who, async () => {
+    117|     const { rows } = await db.query(
+       |                      ^
+    118|       "select public.sign_singer($1::uuid, $2::bigint) as answer",
+    119|       [singer, seenPrice],
+ ❯ actAs tests/db/helpers.ts:87:17
+ ❯ fire tests/db/signing.test.ts:323:26
+ ❯ tests/db/signing.test.ts:351:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 4 passed (14)
+   Start at  09:20:01
+   Duration  9.63s (tests 99%)
+
