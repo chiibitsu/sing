@@ -1,0 +1,135 @@
+/* Styles for the get-started pages only. Colours come from the site's own
+   sticker colours (set in the main stylesheet). */
+
+/* One step per page: a narrow column, centred on a laptop, full width on a phone. */
+.page {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* "Step 2 of 3" above the heading. */
+.stepLabel {
+  font-size: 0.875rem;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+/* Three small bars: filled ones are done or current. */
+.bars {
+  display: flex;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+.bar {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+.barOn {
+  background: var(--yellow);
+}
+
+.title {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* The one question (or message) of the page, with its one button. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.questionLabel {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.count {
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.hint {
+  font-size: 0.875rem;
+}
+
+/* "Skip for now": a small text link at the bottom. */
+.skip {
+  align-self: center;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0.5rem;
+}
+
+/* The coin balance. */
+.coins {
+  display: flex;
+  justify-content: center;
+}
+.coinRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 1rem;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.coinDot {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+}
+.coinNumber {
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.coinWord {
+  font-weight: 700;
+}
+.coinGain {
+  font-weight: 800;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--cyan);
+  border: 2px solid var(--ink);
+}
+
+/* The "+150" pops in, unless the device asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .coinGain {
+    animation: gainPop 0.6s ease-out both;
+  }
+}
+@keyframes gainPop {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

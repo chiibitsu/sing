@@ -82,7 +82,13 @@ export async function signOut() {
   redirect("/?signed_out=1");
 }
 
-export async function saveProfile(_prev: FormState, formData: FormData): Promise<FormState> {
+// Saves the profile. The database pays the profile coins, once only.
+// Alongside the message it hands back how many coins were just earned
+// (0 when already paid), so the page can show the balance growing.
+export async function saveProfile(
+  _prev: (NonNullable<FormState> & { reward?: number }) | null,
+  formData: FormData,
+): Promise<(NonNullable<FormState> & { reward?: number }) | null> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("complete_profile", {
     p_stage_name: String(formData.get("stage_name") ?? ""),
@@ -106,6 +112,7 @@ export async function saveProfile(_prev: FormState, formData: FormData): Promise
   revalidatePath("/", "layout");
   return {
     ok: true,
+    reward: result.reward ?? 0,
     message: result.reward
       ? `Profile saved. You earned ${result.reward} coins.`
       : "Profile saved.",
