@@ -6,9 +6,9 @@ import { OutbidNotice } from "@/components/outbid-notice";
 export async function SiteHeader() {
   const { user, profile } = await getViewer();
   return (
-    <header className="border-b border-black/10">
+    <header className="site-header">
       <nav className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-sm">
-        <Link href="/" className="text-base font-bold">
+        <Link href="/" className="site-brand">
           Sign my Singer
         </Link>
         <span className="flex-1" />

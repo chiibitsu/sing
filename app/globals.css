@@ -1,9 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #fffaf0;
-  --ink: #1b1b1f;
-  --accent: #e5386d;
+  /* Sticker colours: the page, the boards, the buttons. */
+  --paper: #fff7fb;
+  --ink: #26215c;
+  --yellow: #fde047;
+  --cyan: #cffafe;
+  --pink: #ec4899;
+  /* A lighter pink for fills that carry text, so the text stays readable. */
+  --pink-fill: #f472b6;
+  --accent: #ec4899;
+  /* Cassette colours: the intro and the header. */
+  --shell: #22252b;
+  --label: #f2ede4;
+  --orange: #ea580c;
+  --orange-dark: #c2410c;
+  /* A deeper orange for small words on cream, so they stay readable. */
+  --orange-text: #9a3412;
+}
+
+/* Keyboard focus is always easy to see. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
 }
 
 body {
@@ -12,33 +31,80 @@ body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* ---- STICKERS: buttons, form boxes, cards and messages, used on every page. ---- */
 @layer components {
+  /* A button is a pill-shaped pink sticker with indigo outline and text. */
   .btn {
-    @apply inline-block rounded-md px-4 py-2 font-semibold text-white disabled:opacity-50;
-    background: var(--accent);
+    @apply inline-block rounded-full px-5 py-2 text-center font-extrabold disabled:opacity-50;
+    background: var(--pink-fill);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
   }
+  /* Pressing it pushes the sticker down onto its shadow. */
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled) {
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  /* A box you type in. */
   .field {
-    @apply rounded-md border border-black/20 bg-white px-3 py-2;
+    @apply w-full rounded-xl bg-white px-3 py-2;
+    color: var(--ink);
+    border: 3px solid var(--ink);
   }
+  .field::placeholder {
+    color: #5b5687;
+  }
+  /* A white sticker that groups things together. */
   .card {
-    @apply rounded-lg border border-black/10 bg-white p-4;
+    @apply rounded-2xl bg-white p-4;
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
   }
+  /* Good news is cyan, a problem is pale red with a dark red outline. */
   .notice-ok {
-    @apply rounded-md border border-green-700/30 bg-green-50 px-3 py-2 text-sm text-green-900;
+    @apply rounded-xl px-3 py-2 text-sm font-semibold;
+    background: var(--cyan);
+    color: var(--ink);
+    border: 3px solid var(--ink);
   }
   .notice-bad {
-    @apply rounded-md border border-red-700/30 bg-red-50 px-3 py-2 text-sm text-red-900;
+    @apply rounded-xl px-3 py-2 text-sm font-semibold;
+    background: #ffe4e6;
+    color: #881337;
+    border: 3px solid #881337;
   }
 }
 
-/* Boards lane: plain, semantic class names so the look can be swapped later
-   (songbook, cassette, sticker) without touching the pages. */
-@layer components {
-  .songbook {
-    @apply flex flex-col gap-4;
+/* The button moves when pressed, unless the device asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
   }
+}
+
+/* The look: 90s music nostalgia.
+   CASSETTE for the intro and the header, STICKERS for everything else. */
+@layer components {
+  /* ---- CASSETTE: the intro. A dark tape shell holding cream paper labels. ---- */
+  .songbook {
+    @apply flex flex-col gap-4 rounded-2xl p-3 sm:p-5;
+    background: var(--shell);
+    color: var(--label);
+  }
+  /* The big label at the top of the tape, with an orange band. */
   .songbook-cover {
-    @apply flex flex-col gap-2;
+    @apply flex flex-col gap-3 rounded-lg px-4 pb-4 pt-3;
+    background: var(--label);
+    color: var(--shell);
+    border-top: 10px solid var(--orange);
+  }
+  /* Small "Side A" and "30 sec" labels, like the print on a tape. */
+  .tape-meta {
+    @apply flex justify-between text-xs font-bold uppercase;
+    letter-spacing: 0.15em;
+    color: var(--orange-text);
   }
   .songbook-cover-title {
     @apply text-3xl font-bold;
@@ -46,83 +112,200 @@ body {
   .songbook-cover-line {
     @apply text-lg;
   }
+  /* The job that changes: orange, underlined like handwriting on a line. */
+  .songbook-cover-job {
+    @apply font-bold underline;
+    color: var(--orange-text);
+    text-underline-offset: 4px;
+  }
+  /* The tape window with its two reels (decoration only). */
+  .tape-window {
+    @apply mx-auto mt-1 flex w-full max-w-64 items-center justify-between rounded-full px-5 py-2;
+    background: var(--shell);
+  }
+  .tape-reel {
+    @apply flex h-10 w-10 items-center justify-center rounded-full;
+    background: var(--label);
+  }
+  .tape-reel::after {
+    content: "";
+    @apply block h-5 w-5 rounded-full;
+    background: var(--shell);
+    border: 3px dashed var(--label);
+  }
   .songbook-cards {
     @apply grid gap-3 sm:grid-cols-2;
   }
+  /* Each card is a cream label with an orange edge and ruled lines. */
   .songbook-card {
-    @apply flex flex-col items-start gap-1 rounded-lg border border-black/10 bg-white p-4;
+    @apply flex flex-col items-start gap-1 rounded-md px-4 py-3;
+    background: var(--label);
+    color: var(--shell);
+    border-left: 8px solid var(--orange);
   }
   .songbook-card-last {
     @apply gap-2 sm:col-span-2;
   }
   .songbook-number {
-    @apply font-mono text-sm opacity-70;
+    @apply font-mono text-xs font-bold uppercase;
+    letter-spacing: 0.15em;
+    color: var(--orange-text);
+  }
+  /* Handwritten-feel text, on the cards only. */
+  .songbook-title,
+  .songbook-line {
+    @apply w-full;
+    font-family: "Bradley Hand", "Comic Sans MS", "Segoe Print", cursive;
+    border-bottom: 1px solid rgb(34 37 43 / 0.3);
   }
   .songbook-title {
-    @apply text-lg font-bold;
+    @apply pb-1 text-xl font-bold;
   }
+  .songbook-line {
+    @apply pb-1 text-lg;
+  }
+
+  /* ---- CASSETTE: the header. Reads like the top edge of a tape. ---- */
+  .site-header {
+    background: var(--shell);
+    color: var(--label);
+    border-bottom: 5px solid var(--orange);
+  }
+  /* The site name sits on its own little cream label. */
+  .site-brand {
+    @apply rounded-sm px-2 py-0.5 text-base font-bold;
+    background: var(--label);
+    color: var(--shell);
+    border-left: 6px solid var(--orange-dark);
+  }
+  /* On the dark tape, the button's hard shadow is cream so it shows. */
+  .site-header .btn {
+    box-shadow: 3px 3px 0 var(--label);
+  }
+  .site-header .btn:hover {
+    box-shadow: 1px 1px 0 var(--label);
+  }
+  /* On the dark tape, the focus ring is yellow so it can be seen. */
+  .site-header :focus-visible,
+  .songbook :focus-visible {
+    outline-color: var(--yellow);
+  }
+  /* ---- STICKERS: the boards. Each row is a sticker from a 90s album. ---- */
   .boards {
-    @apply flex flex-col gap-3;
+    @apply flex flex-col gap-4;
   }
   .boards-heading {
-    @apply text-xl font-bold;
+    @apply text-2xl font-extrabold;
   }
+  /* The two tabs are small round stickers; the current one is yellow. */
   .board-tabs {
-    @apply flex gap-2 border-b border-black/10;
+    @apply flex flex-wrap gap-2;
   }
   .board-tab {
-    @apply -mb-px border-b-2 border-transparent px-3 py-2 font-semibold opacity-70;
+    @apply rounded-full bg-white px-4 py-1.5 font-bold;
+    border: 3px solid var(--ink);
   }
   .board-tab-current {
-    @apply opacity-100;
-    border-color: var(--accent);
+    background: var(--yellow);
+    box-shadow: 3px 3px 0 var(--ink);
   }
   .board {
-    @apply flex flex-col gap-2;
+    @apply flex flex-col gap-3 px-1;
   }
+  /* One sticker: thick indigo outline, round corners, flat colour. */
   .board-row {
-    @apply flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-black/10 bg-white px-4 py-3 hover:border-black/40;
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl px-4 py-3;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+  }
+  /* Colours take turns: yellow, cyan, pink. */
+  .board > li:nth-child(3n + 2) > .board-row {
+    background: var(--cyan);
+  }
+  .board > li:nth-child(3n) > .board-row {
+    background: var(--pink-fill);
+  }
+  /* Hovering lifts the sticker with a hard-edged shadow (no blur). */
+  .board-row:hover,
+  .board-row:focus-visible {
+    box-shadow: 4px 4px 0 var(--ink);
   }
   .board-rank {
-    @apply w-6 font-mono text-sm opacity-70;
+    @apply w-6 font-mono text-sm font-bold;
   }
   .board-who {
     @apply flex min-w-0 flex-1 flex-col;
   }
   .board-name {
-    @apply font-bold;
+    @apply text-lg font-extrabold;
   }
   .board-location {
-    @apply text-sm opacity-70;
-  }
-  .board-status {
     @apply text-sm;
   }
-  .board-value {
-    @apply min-w-12 text-right text-lg font-bold tabular-nums;
+  .board-status {
+    @apply text-sm font-semibold;
+  }
+  /* The value is a price tag: indigo pill, yellow number. */
+  .board-value,
+  .singer-value {
+    @apply inline-block min-w-12 rounded-full px-3 py-0.5 text-center text-lg font-extrabold tabular-nums;
+    background: var(--ink);
+    color: var(--yellow);
   }
   .board-empty {
-    @apply rounded-lg border border-dashed border-black/20 px-4 py-6 text-center;
+    @apply rounded-2xl bg-white px-4 py-6 text-center font-semibold;
+    border: 3px dashed var(--ink);
   }
+
+  /* ---- STICKERS: the singer profile. ---- */
   .singer-page {
     @apply mx-auto flex w-full max-w-xl flex-col gap-6 px-4 py-10;
   }
+  /* The name and the value each sit on their own sticker. */
+  .singer-facts {
+    @apply flex flex-col gap-1 rounded-2xl bg-white px-4 py-3;
+    border: 3px solid var(--ink);
+  }
+  .singer-page > header.singer-facts {
+    background: var(--yellow);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
   .singer-name {
-    @apply text-3xl font-bold;
+    @apply text-3xl font-extrabold;
   }
   .singer-value {
-    @apply text-2xl font-bold tabular-nums;
-  }
-  .singer-facts {
-    @apply flex flex-col gap-1;
+    @apply ml-1 text-2xl;
   }
   .singer-section-title {
-    @apply text-lg font-bold;
+    @apply text-lg font-extrabold;
   }
+
+  /* Stickers sit a little crooked, like they were stuck on by hand.
+     Switched off for anyone whose device asks for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .board > li:nth-child(odd) > .board-row {
+      transform: rotate(-1deg);
+    }
+    .board > li:nth-child(even) > .board-row {
+      transform: rotate(1deg);
+    }
+    .board-tab-current {
+      transform: rotate(-2deg);
+    }
+    .singer-page > header.singer-facts {
+      transform: rotate(-1deg);
+    }
+  }
+
+  /* CASSETTE: news inside the header, on a cream label. */
   .outbid-notice {
     @apply mx-auto flex w-full max-w-3xl flex-col items-start gap-2 px-4 pb-3;
   }
   .outbid-row {
-    @apply flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-green-700/30 bg-green-50 px-3 py-2 text-sm text-green-900;
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 rounded-sm px-3 py-2 text-sm;
+    background: var(--label);
+    color: var(--shell);
+    border-left: 6px solid var(--orange);
   }
 }
