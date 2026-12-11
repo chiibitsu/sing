@@ -3,6 +3,15 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.5.0 (2026-12-11) Final commit of the two hours
+
+- **Password reset added**, after a real person forgot their password during
+  the build: a "Forgot your password?" link on sign-in, an emailed link, and
+  a new-password page. It was a Won't in the plan. **Not tested end to end**
+  before the clock stopped; the checks (types, lint, build) pass.
+- Retrying sign-up too fast now says "wait half a minute" instead of the
+  untrue "something went wrong on our side".
+
 ## 0.4.1 (2026-12-11) Last adjustments from the live site
 
 - The top bar stays at the top while scrolling. On a phone it is two tidy
@@ -25,7 +34,7 @@ By hand, on the live site:
 - Coins held by everyone equal coins paid out as rewards: 1,215. None made,
   none lost.
 
-Not built, on purpose: password reset. It is a Won't in the plan.
+Password reset was not built at this point; it is a Won't in the plan.
 
 ## 0.4.0 (2026-12-11) The front page and onboarding, redone from live feedback
 
