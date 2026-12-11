@@ -53,9 +53,9 @@ export default async function OnboardingPage({
   const asked = one(params.step);
   const askedStep = STEPS.find((s) => s === asked);
 
-  // No step asked for: everything done goes to the profile, otherwise the
+  // No step asked for: everything done goes to the front page, otherwise the
   // first thing still to do.
-  if (!askedStep && profile.profile_paid && profile.clip_paid) redirect(profileHref);
+  if (!askedStep && profile.profile_paid && profile.clip_paid) redirect("/");
   const step: Step = askedStep ?? (profile.profile_paid ? "clip" : "welcome");
 
   // Answers so far: what was just typed (in the address) wins over what is

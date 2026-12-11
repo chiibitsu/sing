@@ -16,11 +16,11 @@ The story I wrote before the clock: a frustrated or wannabe singer posts a clip,
 
 On the live site:
 
-1. Press **Join** and sign up with your own email. You get 100 coins.
+1. Swipe through the songbook on the front page, then press **Sing and be signed** (or **Join** at the top) and sign up with your own email. You get 100 coins.
 2. Open the confirmation link in your inbox. Then sign in.
-3. Fill in your profile: stage name, location, and an optional "book me" line. You get 150 coins.
+3. Fill in your profile, one question per page: stage name, location, and an optional "book me" line. You get 150 coins, and you can skip and come back.
 4. Add a clip: upload a video of up to 30 seconds, or record one in the browser. You get 365 coins.
-5. On the singers board, press **Sign me** (or **Discover me first** on a singer nobody holds). You pay the singer's price, their value goes up 25%, and they are signed to you.
+5. Open **Leaderboard**, pick a singer, and on their page press **Sign me** (or **Discover me first** on a singer nobody holds). You pay the singer's price, their value goes up 25%, and they are signed to you.
 6. To get outbid, have someone else sign the same singer. The next time you open the app, the header tells you that you were outbid and how many coins you made.
 
 ## What works, what is incomplete
@@ -30,10 +30,10 @@ I built this in a timed two hours. These are the plain facts.
 **Works**
 
 - Sign up, email confirmation, sign in and sign out. Coins, clip and roster are still there when you come back.
-- Three-step onboarding that pays coins once per step.
+- A songbook carousel on the front page for visitors, and a three-step onboarding, one question per page, that pays coins once per step.
 - Upload, record, play and delete a clip.
 - Signing a singer, with the outbid refund and the 25% rise, and a ledger row for every coin move.
-- Singers board, scouts board, singer profiles with "discovered by" and roster, and the outbid notice.
+- A leaderboard page with two tabs (singers, scouts), singer profiles with "discovered by" and roster, and the outbid notice.
 - Plain-words messages after every action and every refusal.
 
 **Incomplete**
@@ -103,7 +103,7 @@ The five levels from the plan, and what exists at each:
 | 4. End to end | Not in two hours. |
 | 5. Human | Me, on the live site: the by-hand list below. |
 
-**Automatic break list, 1 to 11.** All pass. 15 database tests pass in total: these 11, plus the worked example, a singer who does not exist, a chain of 18 signings checked against `lib/coins.ts`, and test 11b. The output is in `docs/test-evidence/03_green_15_tests.txt`.
+**Automatic break list, 1 to 11.** All pass. 16 database tests pass in total: these 11, plus the worked example, a singer who does not exist, a chain of 18 signings checked against `lib/coins.ts`, test 11b, and test 7b (one clip file per folder). The output of the 15-test run is in `docs/test-evidence/03_green_15_tests.txt`; the 16th was added later and passes in the checks on GitHub.
 
 1. Sign yourself.
 2. Re-sign someone you already hold.
@@ -125,9 +125,9 @@ Test 11b came from the outside review: the first race test could not prove the t
 |---|---|---|
 | 12 | Sign up as a stranger and follow the confirmation link | Passed on the live site. Two real people joined. |
 | 13 | Sign out, sign in, and check nothing was lost | Passed on the live site, also on a phone |
-| 14 | Upload a two-minute clip, a huge file, and a file that is not a video | TODO(Chii) |
-| 15 | Block the camera | TODO(Chii) |
-| 16 | Play a clip recorded in Chrome on Safari and on a phone | TODO(Chii) |
+| 14 | Upload a two-minute clip, a huge file, and a file that is not a video | An 82-second clip was refused. Nothing that is not a video could be uploaded. A real phone video did not fit in the first 25 MB limit, so the limit is now 50 MB. |
+| 15 | Block the camera | Taking the camera permission away mid-recording stopped the recording and kept what was already recorded. |
+| 16 | Play a clip recorded in Chrome on Safari and on a phone | Works |
 
 **Red, then green, told honestly.** The plan said the signing tests would be seen to fail before the signing code existed. That did not happen. I wrote and committed the tests first, but the database address they need was not ready, so they were first run after the signing function was committed. The history shows tests first, not red first. So I showed red afterwards, on purpose: I removed the signing function, ran the tests (10 failed, 4 passed), put the function back unchanged, and ran them again (14 passed). Both outputs are in `docs/test-evidence/`, and its README tells the same story. Test 11b was added later and made it 15.
 

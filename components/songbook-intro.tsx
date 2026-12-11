@@ -14,7 +14,7 @@ import {
 // one card at a time, like turning the pages of a videoke songbook.
 // Order: cover, hook, why, 0001 to 0004, then 0615 with the one button.
 // Each direct child below is one slide.
-export function SongbookIntro() {
+export function SongbookIntro({ signedIn = false }: { signedIn?: boolean }) {
   return (
     <SongbookCarousel label="How Sign my Singer works">
       {/* Slide 1: the cover. */}
@@ -58,12 +58,13 @@ export function SongbookIntro() {
         </div>
       ))}
 
-      {/* Last slide: the one button, which leads to sign-up. */}
+      {/* Last slide: the one button. It leads to sign-up, or to the boards for
+          someone who is already signed in. */}
       <div className={`songbook-card songbook-card-last ${styles.card}`}>
         <span className="songbook-number">{SONGBOOK_LAST_CARD.number}</span>
         <h2 className="songbook-title">{SONGBOOK_LAST_CARD.title}</h2>
         <p className="songbook-line">{SONGBOOK_LAST_CARD.line}</p>
-        <Link href="/sign-up" className="btn">
+        <Link href={signedIn ? "/boards" : "/sign-up"} className="btn">
           {SONGBOOK_LAST_CARD.button}
         </Link>
       </div>

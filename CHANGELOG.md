@@ -3,6 +3,28 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.4.0 (2026-12-11) The front page and onboarding, redone from live feedback
+
+- The front page is a carousel, one songbook card at a time: swipe, arrows,
+  or let it move. It opens with the cover, a hook, and my why, signed.
+  Everyone sees it, signed in or not.
+- Onboarding is one question per page, with "Skip for now" and coins that
+  count up when a reward lands.
+- The boards moved to their own page with two tabs, linked as "Leaderboard".
+- Musical notes and instruments fade in and out in the background.
+- A mic favicon and a picture for shared links.
+- A failed "Got it" on the outbid notice is logged, not dropped silently.
+- Checks no longer cancel each other, so the database tests always finish.
+- All 16 database tests pass on GitHub, including the one-file rule (7b).
+
+By-hand results, all on the live site:
+
+- 14: an 82-second clip was refused; nothing that is not a video could be
+  uploaded.
+- 15: taking the camera permission away mid-recording stopped the recording
+  and kept what was recorded.
+- 16: a clip recorded in Chrome plays in Safari and on a phone.
+
 ## 0.3.1 (2026-12-11) A fix that broke uploads, caught by the tests
 
 - The one-file-per-folder rule in 0.3.0 was wrong: the database refused

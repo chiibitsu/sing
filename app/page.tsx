@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/supabase/server";
 import { SongbookIntro } from "@/components/songbook-intro";
 import styles from "@/components/songbook-carousel.module.css";
 import { SEE_BOARDS, SIGNED_OUT } from "@/lib/messages";
 
 // The front page.
-// Signed out: the songbook carousel, and one quiet link to the boards.
-// Signed in: no cards. The visitor goes straight to the boards.
+// Everyone sees the songbook carousel here, signed in or not, with one
+// quiet link to the boards. For someone already signed in, the last card's
+// button leads to the boards instead of to sign-up.
 export default async function HomePage({
   searchParams,
 }: {
@@ -15,7 +15,6 @@ export default async function HomePage({
 }) {
   const { signed_out } = await searchParams;
   const { user } = await getViewer();
-  if (user) redirect("/boards");
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">
@@ -26,7 +25,7 @@ export default async function HomePage({
         </p>
       ) : null}
 
-      <SongbookIntro />
+      <SongbookIntro signedIn={Boolean(user)} />
 
       <Link href="/boards" className={styles.quietLink}>
         {SEE_BOARDS}

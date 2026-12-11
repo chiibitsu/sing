@@ -7,7 +7,9 @@ permissions:
   contents: read
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push waits its turn instead of cutting a run short: the database
+  # tests must be allowed to finish and tidy up after themselves.
+  cancel-in-progress: false
 jobs:
   checks:
     name: types, lint, unit tests, build
