@@ -30,6 +30,7 @@ I built this in a timed two hours. These are the plain facts.
 **Works**
 
 - Sign up, email confirmation, sign in and sign out. Coins, clip and roster are still there when you come back.
+- Password reset by emailed link. Added late, and tested once on the live site.
 - A songbook carousel on the front page for visitors, and a three-step onboarding, one question per page, that pays coins once per step.
 - Upload, record, play and delete a clip.
 - Signing a singer, with the outbid refund and the 25% rise, and a ledger row for every coin move.
@@ -41,7 +42,7 @@ I built this in a timed two hours. These are the plain facts.
 This is small but full stack, which is the brief.
 
 - Replacing a clip in one step is cut. You delete and upload again. The changelog logs the cut.
-- Password reset was added in the last twenty minutes, after a real person forgot theirs. I tested it once on the live site and it worked. The link must be opened in the same browser that asked for it.
+- The password reset link must be opened in the same browser that asked for it. It was added in the last twenty minutes, after a real person forgot theirs.
 - Clip length (30 seconds) is checked in the browser only. The storage bucket limits size (50 MB) and type (MP4, WebM, MOV), not length.
 - Not built, and left as Coulds in the plan: audio-only clips, a location filter on the board, public signing history on each profile, invite a friend, a message to me when someone joins.
 - No end-to-end robot tests of the live site. That level was left out on purpose.

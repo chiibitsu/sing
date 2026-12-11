@@ -7,6 +7,8 @@ logged here the moment it happens.
 
 - Password reset, tested by hand on the live site: it works.
 - Sign out now answers the click at once with "Signing out…".
+- The outbid notice is one tidy label: the news on the left, "Got it" on
+  the right.
 
 ## 0.5.0 (2026-12-11) Final commit of the two hours
 
