@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { ClipPlayer } from "@/components/clip-player";
+import { ClipRecorder } from "@/components/clip-recorder";
 import {
   CLIP_BUCKET,
   MAX_CLIP_SECONDS,
@@ -173,6 +174,8 @@ export function ClipManager({
           {busy === "sending" ? (
             <p className="text-sm">Uploading your clip… keep this page open.</p>
           ) : null}
+          <hr className="border-black/10" />
+          <ClipRecorder disabled={busy !== null} onUse={(video, kind) => void sendClip(video, kind)} />
         </section>
       )}
 
