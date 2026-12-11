@@ -41,12 +41,17 @@ export function SongbookIntro({ signedIn = false }: { signedIn?: boolean }) {
       {/* Slide 3: why this exists, in the owner's words, signed by her. */}
       <div className={`songbook-card ${styles.card}`}>
         <p className="songbook-line">{SONGBOOK_WHY.line}</p>
-        <p className={styles.signed}>
-          {SONGBOOK_WHY.signedBy}{" "}
-          <span aria-hidden="true" className={styles.heart}>
-            ♥
-          </span>
-        </p>
+        {/* Her photo sits beside her signed name, like a letter. */}
+        <div className={styles.signedRow}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/chii.jpg" alt="Chii" width={72} height={72} className={styles.photo} />
+          <p className={styles.signed}>
+            {SONGBOOK_WHY.signedBy}{" "}
+            <span aria-hidden="true" className={styles.heart}>
+              ♥
+            </span>
+          </p>
+        </div>
       </div>
 
       {/* Slides 4 to 7: the four numbered cards. */}
