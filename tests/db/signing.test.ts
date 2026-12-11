@@ -1,7 +1,8 @@
 // The signing rules, tested against the real database.
 //
 // Each test is one thing a person could try. The tests were written
-// before the signing function existed, and were seen to fail first.
+// before the signing function existed. They were first run afterwards;
+// docs/test-evidence says how red was then shown.
 //
 // Every test except the race runs inside a transaction that is rolled
 // back, so it leaves nothing behind. The race saves real rows (it needs

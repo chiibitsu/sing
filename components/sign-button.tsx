@@ -1,6 +1,6 @@
 "use client";
 
-// The sign button on a singer's page and on the board.
+// The sign button on a singer's page.
 // It only ever says "sign this singer at the price I can see".
 // The server decides the rest and answers in plain words.
 

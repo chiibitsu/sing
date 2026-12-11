@@ -3,6 +3,20 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.2.2 (2026-12-11) Design merged, reviews answered
+
+- **Design lane merged:** a cassette look for the intro and header, a sticker
+  look for boards, profiles, buttons and forms. Styling only.
+- The header's "Join" is a plain link, so the 0615 card has the one button.
+- **Outside review (Codex) of the signing logic:** no blocking or should-fix
+  findings. It noted the race test did not prove the two signings overlapped,
+  so test 11b was added: the first signing is held open, the second is seen
+  waiting in the database's lock list, then loses uncharged. 15 tests pass;
+  the output is `docs/test-evidence/03_green_15_tests.txt`.
+- **Five-lens review, fixed here:** three comments that claimed more than
+  was true (tests "seen to fail first", the bucket enforcing clip length,
+  a sign button on the board).
+
 ## 0.2.1 (2026-12-11) The signing tests, run for real
 
 - All 14 database tests pass against the project's database.
@@ -42,7 +56,7 @@ here depends on who is signed in, so there is nothing to cache yet.
 Corrected during the foundation: the first migration included a draft of the
 signing function. The plan says signing tests come first and fail first, so a
 second migration removes the draft. It returns on the signing branch, after
-its tests are committed red.
+its tests are committed (unrun, as 0.2.0 says).
 
 ## Cuts
 

@@ -1,5 +1,6 @@
 // The clip rules in one place, so the page, the recorder and the player agree.
-// The storage bucket enforces the same size and type limits on its side;
+// The storage bucket enforces the size and type limits on its side (the
+// 30-second limit is checked in the browser only);
 // checking here first just lets us say no kindly, before a long upload.
 
 export const CLIP_BUCKET = "clips";

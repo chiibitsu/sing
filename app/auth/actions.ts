@@ -105,6 +105,7 @@ function plainAuthError(message: string) {
   if (m.includes("not confirmed")) return "Confirm your email first. The link is in your inbox.";
   if (m.includes("already registered")) return "That email already has an account. Sign in instead.";
   if (m.includes("rate limit")) return "Too many tries. Wait a minute and try again.";
+  if (m.includes("sending")) return "We couldn't send the confirmation email. Try again in a minute.";
   if (m.includes("password")) return "Use a password of at least 8 characters.";
   if (m.includes("email")) return "That email doesn't look right.";
   return "Something went wrong on our side. Try again.";

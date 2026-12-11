@@ -9,6 +9,12 @@ export async function GET(request: NextRequest) {
   const type = url.searchParams.get("type");
   const supabase = await createClient();
 
+  // An expired or broken link arrives with an error and nothing to check.
+  // Say so, rather than telling them their email is confirmed.
+  if (url.searchParams.get("error") || url.searchParams.get("error_code") || (!code && !tokenHash)) {
+    return NextResponse.redirect(new URL("/sign-in?link=expired", url.origin));
+  }
+
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(new URL("/onboarding", url.origin));
