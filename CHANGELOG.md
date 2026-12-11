@@ -3,6 +3,21 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.2.0 (2026-12-11) Three lanes merged
+
+- **Clips:** upload a video of up to 30 seconds, watch it, delete it, or
+  record it in the browser with a countdown that stops by itself.
+- **Signing:** the signing function, its database tests, the sign button and
+  plain-words messages for every refusal.
+- **Boards:** the songbook intro, singers board, scouts board, singer
+  profiles with rosters, the "you were outbid" notice, and a cover line that
+  rotates through jobs (and stops for anyone who asks for less motion).
+
+Not as planned, and said plainly: the signing tests were written and
+committed before the signing function, but the database address they need
+was not in place yet, so they had not been run when the function was
+committed. The history shows tests first, not red first.
+
 ## 0.1.0 (2026-12-11) Foundation
 
 - The plan and planning evidence, committed unchanged as the first commit.
