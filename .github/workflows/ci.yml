@@ -34,3 +34,36 @@ jobs:
           # Placeholders: the build only needs the names to exist.
           NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: placeholder
+
+  # The signing rules, tested against the real database.
+  db-tests:
+    name: signing tests against the database
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # One run at a time on the shared database, and never stopped half-way:
+    # a stopped run could leave test users behind.
+    concurrency:
+      group: db-tests
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # A skipped check is a check that checked nothing: no address, no pass.
+      - name: Stop if the database address is missing
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::The DATABASE_URL secret is empty, so the signing tests cannot run. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - name: Signing tests
+        run: npm run test:db
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
