@@ -15,6 +15,8 @@
   --label: #f2ede4;
   --orange: #ea580c;
   --orange-dark: #c2410c;
+  /* A deeper orange for small words on cream, so they stay readable. */
+  --orange-text: #9a3412;
 }
 
 /* Keyboard focus is always easy to see. */
@@ -29,22 +31,56 @@ body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* ---- STICKERS: buttons, form boxes, cards and messages, used on every page. ---- */
 @layer components {
+  /* A button is a pill-shaped pink sticker with indigo outline and text. */
   .btn {
-    @apply inline-block rounded-md px-4 py-2 font-semibold text-white disabled:opacity-50;
-    background: var(--accent);
+    @apply inline-block rounded-full px-5 py-2 text-center font-extrabold disabled:opacity-50;
+    background: var(--pink-fill);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
   }
+  /* Pressing it pushes the sticker down onto its shadow. */
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled) {
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  /* A box you type in. */
   .field {
-    @apply rounded-md border border-black/20 bg-white px-3 py-2;
+    @apply w-full rounded-xl bg-white px-3 py-2;
+    color: var(--ink);
+    border: 3px solid var(--ink);
   }
+  .field::placeholder {
+    color: #5b5687;
+  }
+  /* A white sticker that groups things together. */
   .card {
-    @apply rounded-lg border border-black/10 bg-white p-4;
+    @apply rounded-2xl bg-white p-4;
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
   }
+  /* Good news is cyan, a problem is pale red with a dark red outline. */
   .notice-ok {
-    @apply rounded-md border border-green-700/30 bg-green-50 px-3 py-2 text-sm text-green-900;
+    @apply rounded-xl px-3 py-2 text-sm font-semibold;
+    background: var(--cyan);
+    color: var(--ink);
+    border: 3px solid var(--ink);
   }
   .notice-bad {
-    @apply rounded-md border border-red-700/30 bg-red-50 px-3 py-2 text-sm text-red-900;
+    @apply rounded-xl px-3 py-2 text-sm font-semibold;
+    background: #ffe4e6;
+    color: #881337;
+    border: 3px solid #881337;
+  }
+}
+
+/* The button moves when pressed, unless the device asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
   }
 }
 
@@ -68,7 +104,7 @@ body {
   .tape-meta {
     @apply flex justify-between text-xs font-bold uppercase;
     letter-spacing: 0.15em;
-    color: var(--orange-dark);
+    color: var(--orange-text);
   }
   .songbook-cover-title {
     @apply text-3xl font-bold;
@@ -79,7 +115,7 @@ body {
   /* The job that changes: orange, underlined like handwriting on a line. */
   .songbook-cover-job {
     @apply font-bold underline;
-    color: var(--orange-dark);
+    color: var(--orange-text);
     text-underline-offset: 4px;
   }
   /* The tape window with its two reels (decoration only). */
@@ -113,7 +149,7 @@ body {
   .songbook-number {
     @apply font-mono text-xs font-bold uppercase;
     letter-spacing: 0.15em;
-    color: var(--orange-dark);
+    color: var(--orange-text);
   }
   /* Handwritten-feel text, on the cards only. */
   .songbook-title,
@@ -140,7 +176,14 @@ body {
     @apply rounded-sm px-2 py-0.5 text-base font-bold;
     background: var(--label);
     color: var(--shell);
-    border-left: 6px solid var(--orange);
+    border-left: 6px solid var(--orange-dark);
+  }
+  /* On the dark tape, the button's hard shadow is cream so it shows. */
+  .site-header .btn {
+    box-shadow: 3px 3px 0 var(--label);
+  }
+  .site-header .btn:hover {
+    box-shadow: 1px 1px 0 var(--label);
   }
   /* On the dark tape, the focus ring is yellow so it can be seen. */
   .site-header :focus-visible,
