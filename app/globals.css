@@ -211,14 +211,15 @@ main {
   .songbook-title,
   .songbook-line {
     @apply w-full;
-    font-family: "Bradley Hand", "Comic Sans MS", "Segoe Print", cursive;
+    font-family: var(--font-hand), "Comic Sans MS", "Segoe Print", cursive;
     border-bottom: 1px solid rgb(34 37 43 / 0.3);
   }
   .songbook-title {
-    @apply pb-1 text-xl font-bold;
+    @apply pb-1 text-2xl md:text-4xl;
   }
   .songbook-line {
-    @apply pb-1 text-lg;
+    @apply pb-1 text-xl md:text-3xl;
+    line-height: 1.35;
   }
 
   /* ---- CASSETTE: the header. Reads like the top edge of a tape. ---- */

@@ -1,11 +1,11 @@
 /* Styles for the front-page carousel only.
    The cassette look itself (colours, labels) still comes from globals.css. */
 
-/* The dark tape shell: centred, and never wider than about 560px,
+/* The dark tape shell: centred, and never wider than about 820px,
    so it looks right on a laptop as well as a phone. */
 .carousel {
   width: 100%;
-  max-width: 560px;
+  max-width: 820px;
   margin-inline: auto;
 }
 
@@ -35,13 +35,13 @@
 /* The card inside a slide fills it, so all cards are the same height. */
 .card {
   width: 100%;
-  min-height: 15rem;
+  min-height: 18rem;
   justify-content: center;
 }
 
 /* The hook sentence: a little bigger, with no ruled line under it. */
 .hook {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   line-height: 1.3;
   border-bottom: 0;
 }
@@ -53,7 +53,7 @@
   text-align: right;
   font-size: 1.25rem;
   font-weight: 700;
-  font-family: "Bradley Hand", "Comic Sans MS", "Segoe Print", cursive;
+  font-family: var(--font-hand), "Comic Sans MS", "Segoe Print", cursive;
 }
 .heart {
   font-size: 0.85em;
@@ -122,4 +122,18 @@
 }
 .quietLink:hover {
   opacity: 1;
+}
+
+/* On a laptop the cassette is bigger: taller cards and roomier labels. */
+@media (min-width: 768px) {
+  .card {
+    min-height: 26rem;
+    padding: 2.5rem;
+  }
+  .hook {
+    font-size: 2.5rem;
+  }
+  .signed {
+    font-size: 1.75rem;
+  }
 }
