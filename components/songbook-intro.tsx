@@ -13,8 +13,18 @@ export function SongbookIntro({ isSignedIn }: { isSignedIn: boolean }) {
   return (
     <section className="songbook" aria-label="How Sign my Singer works">
       <div className="songbook-cover">
+        {/* Decoration only: the small print on a cassette label. */}
+        <p className="tape-meta" aria-hidden="true">
+          <span>Side A</span>
+          <span>30 sec</span>
+        </p>
         <h1 className="songbook-cover-title">{SONGBOOK_COVER.title}</h1>
         <SongbookCoverLine />
+        {/* Decoration only: the tape window with two reels. */}
+        <div className="tape-window" aria-hidden="true">
+          <span className="tape-reel" />
+          <span className="tape-reel" />
+        </div>
       </div>
       <ol className="songbook-cards">
         {SONGBOOK_CARDS.map((card) => (
