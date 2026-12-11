@@ -15,3 +15,8 @@ logged here the moment it happens.
 
 Changed from the starter: turned off its `cacheComponents` setting. Every page
 here depends on who is signed in, so there is nothing to cache yet.
+
+Corrected during the foundation: the first migration included a draft of the
+signing function. The plan says signing tests come first and fail first, so a
+second migration removes the draft. It returns on the signing branch, after
+its tests are committed red.
