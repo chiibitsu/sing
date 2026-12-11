@@ -3,6 +3,30 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.4.1 (2026-12-11) Last adjustments from the live site
+
+- The top bar stays at the top while scrolling. On a phone it is two tidy
+  lines: the name and coins, then the links.
+- The cassette is bigger on a laptop, with a plain handwriting font.
+- The job on the cover rolls in from the top.
+- My photo sits beside my signed name on the why card.
+- Onboarding has one count, "1 of 5" to "5 of 5". Two counts on one page
+  were confusing.
+- README: no gaps left. Added the 50 MB judgment call (the free storage
+  plan's ceiling; a really good clip of mine did not fit).
+
+By hand, on the live site:
+
+- **An outbid between real accounts matched the plan's worked example
+  exactly.** A singer worth 125 was signed away: the outbid account got its
+  100 back plus 12, the singer got 13, and the singer is now worth 157. The
+  outbid notice showed in the top bar.
+- A fourth account joined (my cousin).
+- Coins held by everyone equal coins paid out as rewards: 1,215. None made,
+  none lost.
+
+Not built, on purpose: password reset. It is a Won't in the plan.
+
 ## 0.4.0 (2026-12-11) The front page and onboarding, redone from live feedback
 
 - The front page is a carousel, one songbook card at a time: swipe, arrows,
