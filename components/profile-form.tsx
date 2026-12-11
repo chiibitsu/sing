@@ -54,7 +54,6 @@ export function ProfileForm({
       <input type="hidden" name="stage_name" value={stageName} />
       <input type="hidden" name="location" value={location} />
       <label className={styles.question}>
-        <span className={styles.count}>3 of 3</span>
         <span className={styles.questionLabel}>Book me (optional)</span>
         <input
           name="book_me"

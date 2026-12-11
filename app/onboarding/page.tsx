@@ -70,7 +70,7 @@ export default async function OnboardingPage({
 
   if (step === "welcome") {
     return (
-      <Shell stepNumber={1} title={`You joined. You earned ${JOIN_REWARD} coins.`} skipHref={profileHref}>
+      <Shell page={1} title={`You joined. You earned ${JOIN_REWARD} coins.`} skipHref={profileHref}>
         <CoinCounter from={Math.max(0, profile.coins - JOIN_REWARD)} to={profile.coins} />
         <Link href={stepHref("name")} className="btn">
           Next
@@ -82,7 +82,7 @@ export default async function OnboardingPage({
   if (step === "name") {
     return (
       <Shell
-        stepNumber={2}
+        page={2}
         title={profile.profile_paid ? "Your profile" : `Your profile. Earn ${PROFILE_REWARD} coins.`}
         skipHref={profileHref}
       >
@@ -91,7 +91,6 @@ export default async function OnboardingPage({
           <input type="hidden" name="step" value="from" />
           {from ? <input type="hidden" name="from" value={from} /> : null}
           <label className={styles.question}>
-            <span className={styles.count}>1 of 3</span>
             <span className={styles.questionLabel}>Stage name</span>
             <input name="name" required maxLength={40} defaultValue={name} className="field" />
           </label>
@@ -105,12 +104,11 @@ export default async function OnboardingPage({
 
   if (step === "from") {
     return (
-      <Shell stepNumber={2} title={`Nice to meet you, ${name}.`} skipHref={profileHref}>
+      <Shell page={3} title={`Nice to meet you, ${name}.`} skipHref={profileHref}>
         <form action="/onboarding" method="get" className={styles.panel}>
           <input type="hidden" name="step" value="book" />
           <input type="hidden" name="name" value={name} />
           <label className={styles.question}>
-            <span className={styles.count}>2 of 3</span>
             <span className={styles.questionLabel}>Where are you from?</span>
             <input
               name="from"
@@ -131,7 +129,7 @@ export default async function OnboardingPage({
 
   if (step === "book") {
     return (
-      <Shell stepNumber={2} title="Last one. This is optional." skipHref={profileHref}>
+      <Shell page={4} title="Last profile question. This one is optional." skipHref={profileHref}>
         <ProfileForm
           stageName={name}
           location={from}
@@ -149,7 +147,7 @@ export default async function OnboardingPage({
   // Step 3 of 3: the first clip.
   return (
     <Shell
-      stepNumber={3}
+      page={5}
       title={
         profile.clip_paid
           ? "Your clip is posted."
@@ -164,15 +162,16 @@ export default async function OnboardingPage({
   );
 }
 
-// The frame every step shares: "Step 2 of 3", the heading, the one thing to
+// The frame every page shares: one count for the whole flow ("2 of 5"), so
+// there is only ever one number to read, then the heading, the one thing to
 // do, and the small "Skip for now" link at the bottom.
 function Shell({
-  stepNumber,
+  page,
   title,
   skipHref,
   children,
 }: {
-  stepNumber: 1 | 2 | 3;
+  page: 1 | 2 | 3 | 4 | 5;
   title: string;
   skipHref: string;
   children: React.ReactNode;
@@ -180,10 +179,10 @@ function Shell({
   return (
     <main className={styles.page}>
       <header>
-        <p className={styles.stepLabel}>Step {stepNumber} of 3</p>
+        <p className={styles.stepLabel}>{page} of 5</p>
         <div className={styles.bars} aria-hidden="true">
-          {[1, 2, 3].map((n) => (
-            <span key={n} className={n <= stepNumber ? `${styles.bar} ${styles.barOn}` : styles.bar} />
+          {[1, 2, 3, 4, 5].map((n) => (
+            <span key={n} className={n <= page ? `${styles.bar} ${styles.barOn}` : styles.bar} />
           ))}
         </div>
       </header>
