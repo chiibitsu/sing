@@ -123,7 +123,7 @@ Test 11b came from the outside review: the first race test could not prove the t
 
 | # | Check | Result |
 |---|---|---|
-| 12 | Sign up as a stranger and follow the confirmation link | Passed on the live site. Two real people joined. |
+| 12 | Sign up as a stranger and follow the confirmation link | Passed on the live site. Three real accounts joined, from two email providers. |
 | 13 | Sign out, sign in, and check nothing was lost | Passed on the live site, also on a phone |
 | 14 | Upload a two-minute clip, a huge file, and a file that is not a video | An 82-second clip was refused. Nothing that is not a video could be uploaded. A real phone video did not fit in the first 25 MB limit, so the limit is now 50 MB. |
 | 15 | Block the camera | Taking the camera permission away mid-recording stopped the recording and kept what was already recorded. |
@@ -156,6 +156,7 @@ Made during the build:
 - The clip reward pays for any uploaded file, not only a real singing clip.
 - A storage folder holds one clip file at a time, but a signed-in person could still upload and delete over and over.
 - Clip length is checked in the browser only.
+- Clips can be up to 50 MB, the most the storage plan I am on allows. A high-quality phone video can be bigger than that; recording in the browser keeps it small.
 - The database tests run against the live database. Each test cleans up after itself, and they briefly hold the signing lock.
 - The boards read at most 1000 profiles.
 
