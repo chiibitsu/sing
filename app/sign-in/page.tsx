@@ -20,8 +20,8 @@ export default async function SignInPage({
       ) : null}
       {link === "expired" ? (
         <p role="status" className="notice-bad">
-          That link has expired or was already used. Try signing in. If that doesn&apos;t work, join again
-          to get a new link.
+          That link has expired or was already used. Try signing in, or ask for a new link with
+          &quot;Forgot your password?&quot; below.
         </p>
       ) : null}
       <AuthForm action={signIn} submitLabel="Sign in" />
