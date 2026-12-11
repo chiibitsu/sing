@@ -98,7 +98,7 @@ The five levels from the plan, and what exists at each:
 | Level | What exists |
 |---|---|
 | 1. Static | Types, lint and build on every push. Two public tools of mine, [gates](https://github.com/Chiibitsu-Labs/gates) and [security-checks](https://github.com/Chiibitsu-Labs/security-checks), called by commit. None of their code is copied here. |
-| 2. Unit | `tests/unit/coins.test.ts`: the rise, the split, and coins conserved over a long bidding war. |
+| 2. Unit | 59 tests in `tests/unit`: the rise, the split, coins conserved over a long bidding war, the board ranking, the clip rules and the messages. |
 | 3. Integration | `tests/db/signing.test.ts`: the signing rules against a real database. |
 | 4. End to end | Not in two hours. |
 | 5. Human | Me, on the live site: the by-hand list below. |
@@ -154,7 +154,7 @@ Made during the build:
 - Anyone can upload any clip. File type and size are limited, and you can delete your own. There is no moderation.
 - With few players, the game freezes once prices pass everyone's coins. The fix would be a daily coin top-up.
 - The clip reward pays for any uploaded file, not only a real singing clip.
-- A signed-in person could script many uploads into their own folder.
+- A storage folder holds one clip file at a time, but a signed-in person could still upload and delete over and over.
 - Clip length is checked in the browser only.
 - The database tests run against the live database. Each test cleans up after itself, and they briefly hold the signing lock.
 - The boards read at most 1000 profiles.
@@ -164,6 +164,8 @@ Made during the build:
 - **Plan first.** The plan is [`docs/sign-my-singer-plan.md`](docs/sign-my-singer-plan.md), the first commit, unchanged. It was blind-reviewed before the clock started.
 - **Three agents in parallel**, one branch each: clips, signing, and boards with the intro. The branches were merged without squashing, so every commit stays in the history.
 - **Reviews.** Codex, from a different company, reviewed the signing logic. It had no blocking findings, and its note led to test 11b. A five-lens review then found three comments that claimed more than was true, and I fixed them.
+- **More agents as the build went on**: one drafted this README, one added unit tests, three reworked the front page, onboarding and background after I tested the live site on a laptop and a phone.
+- **Real people, early.** Three real accounts joined during the build. What we found is in the changelog: a 25 MB limit too small for a real phone video, links that gave no sign of a click, and a rule of mine that broke uploads for eight minutes until the database tests caught it.
 - **Small commits throughout.** [`CHANGELOG.md`](CHANGELOG.md) logs every cut and every plan miss as it happened.
 
 ## Where this goes next
@@ -171,7 +173,7 @@ Made during the build:
 - Replace a clip in one step.
 - A welcome email.
 - A "book me" link or contact on a profile. Today it is a line of text.
-- A design and UX rework.
+- More design work. The front page and onboarding were redone once during the build, from testing on the live site.
 - A daily coin top-up, so the game does not freeze.
 - A location filter and a public signing history on each profile.
 
