@@ -30,3 +30,99 @@ body {
     @apply rounded-md border border-red-700/30 bg-red-50 px-3 py-2 text-sm text-red-900;
   }
 }
+
+/* Boards lane: plain, semantic class names so the look can be swapped later
+   (songbook, cassette, sticker) without touching the pages. */
+@layer components {
+  .songbook {
+    @apply flex flex-col gap-4;
+  }
+  .songbook-cover {
+    @apply flex flex-col gap-2;
+  }
+  .songbook-cover-title {
+    @apply text-3xl font-bold;
+  }
+  .songbook-cover-line {
+    @apply text-lg;
+  }
+  .songbook-cards {
+    @apply grid gap-3 sm:grid-cols-2;
+  }
+  .songbook-card {
+    @apply flex flex-col items-start gap-1 rounded-lg border border-black/10 bg-white p-4;
+  }
+  .songbook-card-last {
+    @apply gap-2 sm:col-span-2;
+  }
+  .songbook-number {
+    @apply font-mono text-sm opacity-70;
+  }
+  .songbook-title {
+    @apply text-lg font-bold;
+  }
+  .boards {
+    @apply flex flex-col gap-3;
+  }
+  .boards-heading {
+    @apply text-xl font-bold;
+  }
+  .board-tabs {
+    @apply flex gap-2 border-b border-black/10;
+  }
+  .board-tab {
+    @apply -mb-px border-b-2 border-transparent px-3 py-2 font-semibold opacity-70;
+  }
+  .board-tab-current {
+    @apply opacity-100;
+    border-color: var(--accent);
+  }
+  .board {
+    @apply flex flex-col gap-2;
+  }
+  .board-row {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-black/10 bg-white px-4 py-3 hover:border-black/40;
+  }
+  .board-rank {
+    @apply w-6 font-mono text-sm opacity-70;
+  }
+  .board-who {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+  .board-name {
+    @apply font-bold;
+  }
+  .board-location {
+    @apply text-sm opacity-70;
+  }
+  .board-status {
+    @apply text-sm;
+  }
+  .board-value {
+    @apply min-w-12 text-right text-lg font-bold tabular-nums;
+  }
+  .board-empty {
+    @apply rounded-lg border border-dashed border-black/20 px-4 py-6 text-center;
+  }
+  .singer-page {
+    @apply mx-auto flex w-full max-w-xl flex-col gap-6 px-4 py-10;
+  }
+  .singer-name {
+    @apply text-3xl font-bold;
+  }
+  .singer-value {
+    @apply text-2xl font-bold tabular-nums;
+  }
+  .singer-facts {
+    @apply flex flex-col gap-1;
+  }
+  .singer-section-title {
+    @apply text-lg font-bold;
+  }
+  .outbid-notice {
+    @apply mx-auto flex w-full max-w-3xl flex-col gap-2 px-4 pt-3;
+  }
+  .outbid-row {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-green-700/30 bg-green-50 px-3 py-2 text-sm text-green-900;
+  }
+}
