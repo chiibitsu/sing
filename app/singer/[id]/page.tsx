@@ -43,7 +43,7 @@ export default async function SingerPage({ params }: { params: Promise<{ id: str
       <main className="singer-page">
         <h1 className="singer-name">{SINGER_NOT_FOUND_TITLE}</h1>
         <p>{SINGER_NOT_FOUND_LINE}</p>
-        <Link href="/" className="btn self-start">
+        <Link href="/boards" className="btn self-start">
           {BACK_TO_BOARD}
         </Link>
       </main>
