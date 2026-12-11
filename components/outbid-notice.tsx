@@ -46,16 +46,18 @@ export async function OutbidNotice({
 
   return (
     <div className="outbid-notice" role="status">
-      {[...madeBySinger.entries()].slice(0, 3).map(([singerId, made]) => (
-        <p key={singerId} className="outbid-row">
-          <span>{outbidMessage(nameOf(names.get(singerId)), made)}</span>
-          <Link href={`/singer/${singerId}`} className="font-semibold underline">
-            {OUTBID_SIGN_BACK}
-          </Link>
-        </p>
-      ))}
+      <div className="flex flex-col gap-1">
+        {[...madeBySinger.entries()].slice(0, 3).map(([singerId, made]) => (
+          <p key={singerId} className="outbid-row">
+            <span>{outbidMessage(nameOf(names.get(singerId)), made)}</span>
+            <Link href={`/singer/${singerId}`} className="font-semibold underline">
+              {OUTBID_SIGN_BACK}
+            </Link>
+          </p>
+        ))}
+      </div>
       <form action={dismissOutbidNotice}>
-        <button type="submit" className="text-sm underline">
+        <button type="submit" className="outbid-dismiss">
           {OUTBID_DISMISS}
         </button>
       </form>

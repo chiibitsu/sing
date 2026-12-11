@@ -360,14 +360,22 @@ main {
   }
 
   /* CASSETTE: news inside the header, on a cream label. */
+  /* One cream label across the bar: the news on the left, "Got it" on the
+     right. On a phone they stack neatly. */
   .outbid-notice {
-    @apply mx-auto flex w-full max-w-3xl flex-col items-start gap-2 px-4 pb-3;
-  }
-  .outbid-row {
-    @apply flex flex-wrap items-center gap-x-3 gap-y-1 rounded-sm px-3 py-2 text-sm;
+    @apply mx-auto mb-3 flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-sm px-3 py-2 text-sm;
+    width: calc(100% - 2rem);
     background: var(--label);
     color: var(--shell);
     border-left: 6px solid var(--orange);
+  }
+  .outbid-row {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1;
+  }
+  .outbid-dismiss {
+    @apply rounded-full px-3 py-1 text-sm font-semibold;
+    border: 2px solid var(--shell);
+    color: var(--shell);
   }
 }
 
