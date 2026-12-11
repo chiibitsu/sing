@@ -377,4 +377,61 @@ describe("the race", () => {
       await two.end();
     }
   }, 180_000);
+
+  // The test above fires both signings together, but cannot prove they
+  // overlapped. This one can: the first signing is held open, the second is
+  // seen waiting in the database's own lock list, and only then is the
+  // first one saved.
+  it("11b. a signing that arrives while another is still in flight waits, then loses without being charged", async () => {
+    const one = await connect();
+    const two = await connect();
+    const saved: string[] = [];
+    try {
+      for (const label of ["wait-singer", "wait-a", "wait-b"]) {
+        saved.push(await newUser(db, label));
+      }
+      const [singer, a, b] = saved;
+      for (const id of saved) await setCoins(db, id, 1000);
+      const totalBefore = await totalCoins(db, saved);
+
+      // A signs, and does not save yet.
+      await one.query("begin");
+      expect(await sign(one, a, singer, 100)).toMatchObject({ ok: true, paid: 100 });
+
+      // B tries at the same price while A is still in flight.
+      await two.query("begin");
+      const pending = sign(two, b, singer, 100);
+
+      // Proof that B is really waiting on A: the database lists a lock
+      // request for the signing lock (615) that has not been granted.
+      let waiting = 0;
+      for (let tries = 0; tries < 50 && waiting === 0; tries++) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        const { rows } = await db.query(
+          `select count(*)::int as n from pg_locks
+           where locktype = 'advisory' and objid = 615 and not granted`,
+        );
+        waiting = rows[0].n;
+      }
+      expect(waiting, "the second signing is waiting for the first").toBe(1);
+
+      // A saves. Only now can B go on, and B finds the price has moved.
+      await one.query("commit");
+      const lost = await pending;
+      await two.query("commit");
+
+      expect(lost).toMatchObject({ ok: false, code: "beaten", price: nextValue(100) });
+      expect((await profile(db, b)).coins, "the loser keeps every coin").toBe(1000);
+      expect((await profile(db, a)).coins).toBe(900);
+      expect(await profile(db, singer)).toMatchObject({ held_by: a, value: nextValue(100) });
+      expect(await totalCoins(db, saved), "coins conserved").toBe(totalBefore);
+    } finally {
+      await one.query("rollback").catch(() => {});
+      await two.query("rollback").catch(() => {});
+      await db.query("rollback").catch(() => {});
+      await removeUsers(db, saved);
+      await one.end();
+      await two.end();
+    }
+  }, 60_000);
 });
