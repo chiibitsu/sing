@@ -38,7 +38,7 @@ I built this in a timed two hours. These are the plain facts.
 
 **Incomplete**
 
-> TODO(Chii): your line that this is small on purpose: one loop, done deeply.
+This is small but full stack, which is the brief.
 
 - Replacing a clip in one step is cut. You delete and upload again. The changelog logs the cut.
 - No password reset.
@@ -123,7 +123,7 @@ Test 11b came from the outside review: the first race test could not prove the t
 
 | # | Check | Result |
 |---|---|---|
-| 12 | Sign up as a stranger and follow the confirmation link | Passed on the live site. Three real accounts joined, from two email providers. |
+| 12 | Sign up as a stranger and follow the confirmation link | Passed on the live site. Three accounts joined from two email providers: two of them mine, one my husband's. |
 | 13 | Sign out, sign in, and check nothing was lost | Passed on the live site, also on a phone |
 | 14 | Upload a two-minute clip, a huge file, and a file that is not a video | An 82-second clip was refused. Nothing that is not a video could be uploaded. A real phone video did not fit in the first 25 MB limit, so the limit is now 50 MB. |
 | 15 | Block the camera | Taking the camera permission away mid-recording stopped the recording and kept what was already recorded. |
@@ -146,6 +146,7 @@ From the plan:
 Made during the build:
 
 - **One app-wide lock.** Only one signing runs at a time. That is simple and correct at this size. At scale it would need a lock per singer.
+- **Free plan, 50 MB clips.** A really good clip of mine did not go through at 50 MB. Raising the limit means a paid storage plan, so I stayed on the free one and said so. Recording in the browser keeps clips small.
 - **Open balances and ledger.** Anyone can read coin balances and the ledger, because coins are play money and an open ledger fits a public signing history.
 
 ## Limits
@@ -166,7 +167,7 @@ Made during the build:
 - **Three agents in parallel**, one branch each: clips, signing, and boards with the intro. The branches were merged without squashing, so every commit stays in the history.
 - **Reviews.** Codex, from a different company, reviewed the signing logic. It had no blocking findings, and its note led to test 11b. A five-lens review then found three comments that claimed more than was true, and I fixed them.
 - **More agents as the build went on**: one drafted this README, one added unit tests, three reworked the front page, onboarding and background after I tested the live site on a laptop and a phone.
-- **Real people, early.** Three real accounts joined during the build. What we found is in the changelog: a 25 MB limit too small for a real phone video, links that gave no sign of a click, and a rule of mine that broke uploads for eight minutes until the database tests caught it.
+- **Real people, early.** Three accounts joined during the build: two of mine and my husband's. What we found is in the changelog: a 25 MB limit too small for a real phone video, links that gave no sign of a click, and a rule of mine that broke uploads for eight minutes until the database tests caught it.
 - **Small commits throughout.** [`CHANGELOG.md`](CHANGELOG.md) logs every cut and every plan miss as it happened.
 
 ## Where this goes next
