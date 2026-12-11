@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavLink } from "@/components/nav-link";
 import { getViewer } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth/actions";
 import { OutbidNotice } from "@/components/outbid-notice";
@@ -17,12 +18,12 @@ export async function SiteHeader() {
             <span aria-label="Your coins" className="font-semibold">
               {profile?.coins ?? 0} coins
             </span>
-            <Link href={`/singer/${user.id}`} className="underline">
+            <NavLink href={`/singer/${user.id}`} className="underline">
               {profile?.stage_name ?? "My profile"}
-            </Link>
-            <Link href="/onboarding" className="underline">
+            </NavLink>
+            <NavLink href="/onboarding" className="underline">
               Get started
-            </Link>
+            </NavLink>
             <form action={signOut}>
               <button type="submit" className="underline">
                 Sign out
@@ -31,12 +32,12 @@ export async function SiteHeader() {
           </>
         ) : (
           <>
-            <Link href="/sign-in" className="underline">
+            <NavLink href="/sign-in" className="underline">
               Sign in
-            </Link>
-            <Link href="/sign-up" className="underline">
+            </NavLink>
+            <NavLink href="/sign-up" className="underline">
               Join
-            </Link>
+            </NavLink>
           </>
         )}
       </nav>

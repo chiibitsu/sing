@@ -5,7 +5,8 @@
 
 export const CLIP_BUCKET = "clips";
 export const MAX_CLIP_SECONDS = 30;
-export const MAX_CLIP_BYTES = 25 * 1024 * 1024;
+export const MAX_CLIP_MEGABYTES = 50;
+export const MAX_CLIP_BYTES = MAX_CLIP_MEGABYTES * 1024 * 1024;
 
 // A recording stopped at exactly 30 seconds often measures a hair over
 // (30.03 or so). This small allowance stops us refusing an honest clip.
@@ -47,7 +48,7 @@ export function clipProblem(
     return "That file is empty. Choose another one.";
   }
   if (bytes > MAX_CLIP_BYTES) {
-    return `That file is ${megabytes(bytes)} MB. Clips can be up to 25 MB. Try a shorter or smaller one.`;
+    return `That file is ${megabytes(bytes)} MB. Clips can be up to ${MAX_CLIP_MEGABYTES} MB. Try a shorter or smaller one.`;
   }
   if (seconds === null) {
     return "We couldn't read how long that video is. Try a different file, or record one here.";

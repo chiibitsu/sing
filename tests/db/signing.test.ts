@@ -192,6 +192,18 @@ describe("signing a singer", () => {
     expect(Number(paid.rows[0].n)).toBe(1);
   });
 
+  it("7b. your storage folder holds one clip file at a time, and never someone else's", async () => {
+    const me = await newUser(db, "one-file");
+    const other = await newUser(db, "one-file-other");
+    const add = (name: string) =>
+      actAs(db, me, async () => {
+        await db.query("insert into storage.objects (bucket_id, name) values ('clips', $1)", [name]);
+      });
+    await add(`${me}/first.mp4`);
+    await expect(add(`${me}/second.mp4`)).rejects.toThrow(/row-level security/);
+    await expect(add(`${other}/sneaky.mp4`)).rejects.toThrow(/row-level security/);
+  });
+
   it("8. the profile reward is paid once, however many times it is claimed", async () => {
     const me = await newUser(db, "profile");
     const claim = () =>

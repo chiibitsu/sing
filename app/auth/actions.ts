@@ -59,6 +59,19 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
     return { ok: false, message: plainAuthError(error.message) };
   }
   revalidatePath("/", "layout");
+
+  // Coming back: land on your own profile. Still setting up: carry on there.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (user) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("profile_paid")
+      .eq("id", user.id)
+      .maybeSingle<{ profile_paid: boolean }>();
+    if (profile?.profile_paid) redirect(`/singer/${user.id}`);
+  }
   redirect("/onboarding");
 }
 

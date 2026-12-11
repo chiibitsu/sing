@@ -2,7 +2,7 @@
 
 A small game where singers post a 30-second clip, get signed by scouts, and earn coins as their value rises.
 
-Live: https://sing-blush.vercel.app (also intended at https://sing.chiibitsu.com) `TODO(Chii): confirm sing.chiibitsu.com is live`
+Live: https://sing.chiibitsu.com (also at https://sing-blush.vercel.app)
 
 ## Why I built it
 
@@ -40,7 +40,7 @@ I built this in a timed two hours. These are the plain facts.
 
 - Replacing a clip in one step is cut. You delete and upload again. The changelog logs the cut.
 - No password reset.
-- Clip length (30 seconds) is checked in the browser only. The storage bucket limits size (25 MB) and type (MP4, WebM, MOV), not length.
+- Clip length (30 seconds) is checked in the browser only. The storage bucket limits size (50 MB) and type (MP4, WebM, MOV), not length.
 - Not built, and left as Coulds in the plan: audio-only clips, a location filter on the board, public signing history on each profile, invite a friend, a message to me when someone joins.
 - No end-to-end robot tests of the live site. That level was left out on purpose.
 
@@ -122,7 +122,7 @@ Test 11b came from the outside review: the first race test could not prove the t
 | # | Check | Result |
 |---|---|---|
 | 12 | Sign up as a stranger and follow the confirmation link | Passed on the live site. Two real people joined. |
-| 13 | Sign out, sign in, and check nothing was lost | TODO(Chii) |
+| 13 | Sign out, sign in, and check nothing was lost | Passed on the live site, also on a phone |
 | 14 | Upload a two-minute clip, a huge file, and a file that is not a video | TODO(Chii) |
 | 15 | Block the camera | TODO(Chii) |
 | 16 | Play a clip recorded in Chrome on Safari and on a phone | TODO(Chii) |

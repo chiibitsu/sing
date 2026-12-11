@@ -309,3 +309,11 @@ body {
     border-left: 6px solid var(--orange);
   }
 }
+
+/* Links answer a click straight away: pressed, then dimmed while loading. */
+.nav-link:active {
+  opacity: 0.6;
+}
+.nav-link-pending {
+  opacity: 0.6;
+}

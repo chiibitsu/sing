@@ -102,7 +102,7 @@ export function ClipRecorder({
 
     let rec: MediaRecorder;
     try {
-      // A modest picture quality keeps 30 seconds well under the 25 MB limit.
+      // A modest picture quality keeps 30 seconds well under the size limit.
       rec = new MediaRecorder(stream, {
         ...(wanted ? { mimeType: wanted } : {}),
         videoBitsPerSecond: 2_000_000,

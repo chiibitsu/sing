@@ -47,15 +47,15 @@ describe("the reasons a clip is turned away", () => {
     expect(clipProblem(MP4, 0, 10)).toMatch(/empty/);
   });
 
-  it("accepts a file of exactly 25 MB", () => {
-    expect(MAX_CLIP_BYTES).toBe(25 * 1024 * 1024);
+  it("accepts a file of exactly 50 MB", () => {
+    expect(MAX_CLIP_BYTES).toBe(50 * 1024 * 1024);
     expect(clipProblem(MP4, MAX_CLIP_BYTES, 10)).toBeNull();
   });
 
-  it("refuses a file one byte over 25 MB and says its size", () => {
+  it("refuses a file one byte over 50 MB and says its size", () => {
     const message = clipProblem(MP4, MAX_CLIP_BYTES + 1, 10);
-    expect(message).toMatch(/25.0 MB/);
-    expect(message).toMatch(/up to 25 MB/);
+    expect(message).toMatch(/50.0 MB/);
+    expect(message).toMatch(/up to 50 MB/);
   });
 
   it("says no when the length could not be read", () => {

@@ -3,6 +3,31 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.3.0 (2026-12-11) Fixes from testing on the live site
+
+Found by hand, by me and one other real person, on the live site:
+
+- A real 30-second phone video did not fit in 25 MB. Clips can now be up to
+  50 MB.
+- Signing back in now lands on your own profile, not on "Get started".
+- The header links gave no sign that a click had landed. They now dim and
+  show three dots, and every page shows "One moment…" while it loads.
+
+From the security review:
+
+- A storage folder now holds one clip file at a time, so nobody can script
+  endless uploads. Covered by database test 7b.
+
+By-hand results so far:
+
+- 12, sign up as a stranger and follow the link: passed, two people.
+- 13, sign out, sign in, nothing lost: passed, also on a phone.
+- Upload, watch and delete a clip: works end to end.
+- Record in the browser, on a phone: works.
+- Two real people signed each other: works.
+- Still to do: 14 (a two-minute clip, a huge file, a non-video), 15 (block
+  the camera), 16 (a Chrome clip on Safari).
+
 ## 0.2.3 (2026-12-11) README, more tests, first by-hand result
 
 - The README is written, with gaps left for my own sentences.

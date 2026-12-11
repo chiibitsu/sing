@@ -7,6 +7,7 @@ import { ClipPlayer } from "@/components/clip-player";
 import { ClipRecorder } from "@/components/clip-recorder";
 import {
   CLIP_BUCKET,
+  MAX_CLIP_MEGABYTES,
   MAX_CLIP_SECONDS,
   clipKind,
   clipPath as newClipPath,
@@ -40,6 +41,15 @@ export function ClipManager({
     try {
       const supabase = createClient();
       const path = newClipPath(userId, kind.ext);
+
+      // A folder holds one file at a time. If an earlier delete left a file
+      // behind, clear it first so this upload is not refused.
+      const { data: leftovers } = await supabase.storage.from(CLIP_BUCKET).list(userId);
+      if (leftovers && leftovers.length > 0) {
+        await supabase.storage
+          .from(CLIP_BUCKET)
+          .remove(leftovers.map((file) => `${userId}/${file.name}`));
+      }
 
       const { error: uploadError } = await supabase.storage
         .from(CLIP_BUCKET)
@@ -156,7 +166,7 @@ export function ClipManager({
           <label className="flex flex-col gap-1">
             <span className="font-semibold">Choose a video</span>
             <span className="text-sm opacity-70">
-              MP4, WebM or MOV. Up to {MAX_CLIP_SECONDS} seconds and 25 MB.
+              MP4, WebM or MOV. Up to {MAX_CLIP_SECONDS} seconds and {MAX_CLIP_MEGABYTES} MB.
             </span>
             <input
               ref={fileInput}
