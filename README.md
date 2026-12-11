@@ -162,7 +162,7 @@ Made during the build:
 - **Plan first.** The plan is [`docs/sign-my-singer-plan.md`](docs/sign-my-singer-plan.md), the first commit, unchanged. It was blind-reviewed before the clock started.
 - **Three agents in parallel**, one branch each: clips, signing, and boards with the intro. The branches were merged without squashing, so every commit stays in the history.
 - **Reviews.** Codex, from a different company, reviewed the signing logic. It had no blocking findings, and its note led to test 11b. A five-lens review then found three comments that claimed more than was true, and I fixed them.
-- **Commits every few minutes.** [`CHANGELOG.md`](CHANGELOG.md) logs every cut and every plan miss as it happened.
+- **Small commits throughout.** [`CHANGELOG.md`](CHANGELOG.md) logs every cut and every plan miss as it happened.
 
 ## Where this goes next
 
