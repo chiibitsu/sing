@@ -3,6 +3,14 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.2.1 (2026-12-11) The signing tests, run for real
+
+- All 14 database tests pass against the project's database.
+- Red was shown after the fact: the signing function was removed for one
+  run (10 failed, 4 passed), then put back (14 passed). Both outputs are in
+  `docs/test-evidence/`.
+- "Free to sign" became "Sign me": signing always costs coins.
+
 ## 0.2.0 (2026-12-11) Three lanes merged
 
 - **Clips:** upload a video of up to 30 seconds, watch it, delete it, or
