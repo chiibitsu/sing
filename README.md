@@ -51,11 +51,21 @@ This is small but full stack, which is the brief.
 
 "Locally" means on your own computer instead of on the live site.
 
-1. Clone the repo and go into the folder.
-2. `npm install`
-3. Copy `.env.example` to `.env.local` and fill it with your own Supabase project's values.
-4. In that Supabase project, apply the SQL files in `supabase/migrations` in order. Skip the `.down.sql` files; those undo a step.
-5. `npm run dev`, then open http://localhost:3000.
+You need Node 20 or newer and a free [Supabase](https://supabase.com) project of your own.
+
+1. Get the code:
+   ```bash
+   git clone https://github.com/chiibitsu/sing.git
+   cd sing
+   npm install
+   ```
+2. Copy the example settings file: `cp .env.example .env.local`
+3. In your Supabase project, open Project Settings, then API. Copy the project URL and the publishable key into `.env.local`.
+4. Set up the database. In Supabase, open the SQL Editor and run each file in `supabase/migrations`, one at a time, in the order of the numbers in their names. Skip the files ending in `.down.sql`; those undo a step.
+5. In Supabase, open Authentication, then URL Configuration. Set the Site URL to `http://localhost:3000` and add `http://localhost:3000/**` as a redirect URL, so confirmation links come back to your computer.
+6. Start it: `npm run dev`, then open http://localhost:3000 and join with your own email.
+
+Supabase's built-in emails are limited to a few per hour. That is enough to try it.
 
 Checks:
 
