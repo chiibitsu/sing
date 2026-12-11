@@ -8,6 +8,9 @@ export async function GET(request: NextRequest) {
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type");
   const supabase = await createClient();
+  // Where to go once the link checks out. Only one other place is allowed:
+  // the new-password page, for a "forgot password" link.
+  const landing = url.searchParams.get("next") === "/reset-password" ? "/reset-password" : "/onboarding";
 
   // An expired or broken link arrives with an error and nothing to check.
   // Say so, rather than telling them their email is confirmed.
@@ -17,14 +20,14 @@ export async function GET(request: NextRequest) {
 
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL("/onboarding", url.origin));
+    if (!error) return NextResponse.redirect(new URL(landing, url.origin));
     console.error("exchangeCodeForSession failed:", error.message);
   } else if (tokenHash && type) {
     const { error } = await supabase.auth.verifyOtp({
       token_hash: tokenHash,
       type: type as "email" | "signup",
     });
-    if (!error) return NextResponse.redirect(new URL("/onboarding", url.origin));
+    if (!error) return NextResponse.redirect(new URL(landing, url.origin));
     console.error("verifyOtp failed:", error.message);
   }
 

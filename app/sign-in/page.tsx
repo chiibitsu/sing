@@ -26,6 +26,11 @@ export default async function SignInPage({
       ) : null}
       <AuthForm action={signIn} submitLabel="Sign in" />
       <p className="text-sm">
+        <Link href="/forgot-password" className="underline">
+          Forgot your password?
+        </Link>
+      </p>
+      <p className="text-sm">
         New here? <Link href="/sign-up" className="underline">Join</Link>
       </p>
     </main>

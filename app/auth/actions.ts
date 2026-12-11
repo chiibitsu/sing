@@ -132,3 +132,52 @@ function plainAuthError(message: string) {
   if (m.includes("email")) return "That email doesn't look right.";
   return "Something went wrong on our side. Try again.";
 }
+
+// Forgot password, step 1: email a link. The answer is the same whether or
+// not the email has an account, so nobody can use this to find out who joined.
+export async function requestPasswordReset(_prev: FormState, formData: FormData): Promise<FormState> {
+  const email = String(formData.get("email") ?? "").trim();
+  if (!email) return { ok: false, message: "Enter your email." };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${await siteOrigin()}/auth/callback?next=/reset-password`,
+  });
+  if (error) {
+    console.error("resetPasswordForEmail failed:", error.message);
+    const m = error.message.toLowerCase();
+    if (m.includes("security purposes") || m.includes("only request this after") || m.includes("rate limit")) {
+      return { ok: false, message: "You just asked for a link. Wait a minute, then try again." };
+    }
+    return { ok: false, message: "We couldn't send the link. Try again in a minute." };
+  }
+  return {
+    ok: true,
+    message: `If ${email} has an account, a link to set a new password is on its way. Open it in this same browser.`,
+  };
+}
+
+// Forgot password, step 2: the link signed them in; now save the new password.
+export async function setNewPassword(_prev: FormState, formData: FormData): Promise<FormState> {
+  const password = String(formData.get("password") ?? "");
+  if (password.length < 8) {
+    return { ok: false, message: "Use a password of at least 8 characters." };
+  }
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return { ok: false, message: "That link has expired. Ask for a new one." };
+  }
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    console.error("updateUser(password) failed:", error.message);
+    const m = error.message.toLowerCase();
+    if (m.includes("different from the old")) {
+      return { ok: false, message: "That's your old password. Choose a new one." };
+    }
+    return { ok: false, message: "That didn't save. Try again." };
+  }
+  revalidatePath("/", "layout");
+  return { ok: true, message: "Your new password is saved. You're signed in." };
+}
