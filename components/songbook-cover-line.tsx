@@ -38,7 +38,12 @@ export function SongbookCoverLine() {
   return (
     <p className="songbook-cover-line">
       {SONGBOOK_COVER.before}
-      <span className="songbook-cover-job">{COVER_JOBS[index]}</span>
+      {/* A small window: each new job rolls down into it from the top. */}
+      <span className="cover-job-window">
+        <span key={index} className="songbook-cover-job cover-job-roll">
+          {COVER_JOBS[index]}
+        </span>
+      </span>
       {SONGBOOK_COVER.after}
     </p>
   );

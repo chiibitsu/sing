@@ -378,3 +378,30 @@ main {
 .nav-link-pending {
   opacity: 0.6;
 }
+
+/* The job on the cover rolls in from the top, like a songbook number
+   ticking over. Only for people who have not asked for less motion. */
+.cover-job-window {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.4;
+}
+.cover-job-roll {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover-job-roll {
+    animation: cover-job-roll 0.45s ease-out;
+  }
+}
+@keyframes cover-job-roll {
+  from {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
