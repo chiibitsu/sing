@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FloatingNotes } from "@/components/floating-notes";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
@@ -12,6 +13,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col antialiased">
+        {/* Faint floating notes behind everything, just for fun. */}
+        <FloatingNotes />
         <SiteHeader />
         {children}
       </body>

@@ -12,6 +12,10 @@ export async function SiteHeader() {
         <Link href="/" className="site-brand">
           Sign my Singer
         </Link>
+        {/* The leaderboard is for everyone, signed in or not. */}
+        <NavLink href="/boards" className="underline">
+          Leaderboard
+        </NavLink>
         <span className="flex-1" />
         {user ? (
           <>
