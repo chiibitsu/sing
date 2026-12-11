@@ -3,6 +3,16 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.2.3 (2026-12-11) README, more tests, first by-hand result
+
+- The README is written, with gaps left for my own sentences.
+- 53 more unit tests: board ranking, clip rules and messages. 59 pass.
+- **By-hand check 12 passed on the live site:** two real people signed up
+  with their own emails, followed the confirmation link and finished their
+  profiles. Checks 13 to 16 are still to do.
+- Coulds added during the build, not built: a welcome email, a "book me"
+  line that invites a link or contact, and a design and UX rework.
+
 ## 0.2.2 (2026-12-11) Design merged, reviews answered
 
 - **Design lane merged:** a cassette look for the intro and header, a sticker
