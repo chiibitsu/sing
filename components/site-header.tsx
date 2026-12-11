@@ -34,7 +34,7 @@ export async function SiteHeader() {
             <Link href="/sign-in" className="underline">
               Sign in
             </Link>
-            <Link href="/sign-up" className="btn">
+            <Link href="/sign-up" className="underline">
               Join
             </Link>
           </>
