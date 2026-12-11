@@ -3,6 +3,20 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.3.1 (2026-12-11) A fix that broke uploads, caught by the tests
+
+- The one-file-per-folder rule in 0.3.0 was wrong: the database refused
+  every upload ("infinite recursion detected in policy"). The database tests
+  on GitHub caught it. It was live for about eight minutes, from 09:45 to
+  09:53 Manila time. The rule now calls a small function of its own, and was
+  checked by hand: first file accepted, second refused, someone else's
+  folder refused.
+- The database tests have more time to finish; from GitHub's servers one of
+  them ran past 30 seconds.
+- An outside attack on the live database as a logged-out visitor: giving a
+  profile coins, writing a ledger row, signing, claiming a reward and
+  uploading a file were all refused.
+
 ## 0.3.0 (2026-12-11) Fixes from testing on the live site
 
 Found by hand, by me and one other real person, on the live site:

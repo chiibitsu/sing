@@ -4,9 +4,11 @@ A small game where singers post a 30-second clip, get signed by scouts, and earn
 
 Live: https://sing.chiibitsu.com (also at https://sing-blush.vercel.app)
 
+Demo video: https://go.chiibitsu.com/sing-demo
+
 ## Why I built it
 
-> TODO(Chii): your first sentence here.
+If I can make a living with singing, I will be a singer. Full stop. And yet, passions don't necessarily pay. So that's why I'm passionate about this. This is my wish, which I cannot fulfill without letting my family down. It's what I was given as a talent, and yet I cannot freely do it because it doesn't pay, at least not without a lot of uncertainty.
 
 The story I wrote before the clock: a frustrated or wannabe singer posts a clip, gets discovered in their own city, and raises their discovery value every time someone signs them. The intent is to help talented singers get paid, while everyone has fun and something to flex.
 
