@@ -1,0 +1,7 @@
+README.md
+CHANGELOG.md
+.env.example
+package-lock.json
+docs/sign-my-singer-plan.md
+docs/planning-evidence
+supabase/migrations

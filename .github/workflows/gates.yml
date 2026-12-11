@@ -1,0 +1,12 @@
+# Calls Chiibitsu-Labs/gates, a public check tool built before this project.
+# None of its code is copied here. The commit is written twice on purpose:
+# a reusable workflow cannot discover its own commit, so it is handed over.
+name: gates
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  gates:
+    uses: Chiibitsu-Labs/gates/.github/workflows/gates.yml@4d8a87ef4023cdcaf3ac79620f9718c5be09ffa4 # v1.2.2
+    with:
+      gates_ref: 4d8a87ef4023cdcaf3ac79620f9718c5be09ffa4 # v1.2.2

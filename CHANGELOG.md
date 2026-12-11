@@ -1,0 +1,17 @@
+# Changelog
+
+Semantic versioning. One entry per merge. Every cut made during the build is
+logged here the moment it happens.
+
+## 0.1.0 (2026-12-11) Foundation
+
+- The plan and planning evidence, committed unchanged as the first commit.
+- The standard Next.js starter, then: sign-up, sign-in, sign-out, and a
+  three-step onboarding that pays coins for the profile step.
+- The whole database in one migration: profiles, clips, ledger, clip storage,
+  and the functions that are the only way coins move.
+- Checks on every push: types, lint, unit tests, build, plus two public check
+  tools called by commit (gates and security-checks).
+
+Changed from the starter: turned off its `cacheComponents` setting. Every page
+here depends on who is signed in, so there is nothing to cache yet.
