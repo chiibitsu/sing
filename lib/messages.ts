@@ -41,13 +41,25 @@ export const SONGBOOK_CARDS = [
   },
 ] as const;
 
+// The hook slide, straight after the cover. The owner's exact words.
+export const SONGBOOK_HOOK =
+  "Have you ever wanted to be paid for your singing? Here's your chance to be discovered.";
+
+// The "why" slide: the owner's own words and her signed name. Do not reword.
+export const SONGBOOK_WHY = {
+  line: "My talent is singing. But I'm also a mom. Family comes first for me, and I know for a fact that singing cannot pay for our bills. If this feels like you, this is my passion project to help us make our talent pay.",
+  signedBy: "~ Chii",
+};
+
 export const SONGBOOK_LAST_CARD = {
   number: "0615",
   title: "Your turn",
   line: "Join and earn coins. Then sing, or sign someone.",
-  button: "Join and earn coins",
-  buttonSignedIn: "Get started",
+  button: "Sing and be signed",
 };
+
+// The quiet link under the carousel that leads to the boards.
+export const SEE_BOARDS = "See who's singing";
 
 export const SIGNED_OUT = "You're signed out. See you at the next song.";
 
