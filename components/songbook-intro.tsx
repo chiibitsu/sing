@@ -1,18 +1,24 @@
 import Link from "next/link";
 import { SongbookCoverLine } from "@/components/songbook-cover-line";
+import { SongbookCarousel } from "@/components/songbook-carousel";
+import styles from "@/components/songbook-carousel.module.css";
 import {
   SONGBOOK_CARDS,
   SONGBOOK_COVER,
+  SONGBOOK_HOOK,
   SONGBOOK_LAST_CARD,
+  SONGBOOK_WHY,
 } from "@/lib/messages";
 
-// The songbook intro: a cover and five numbered cards, like the pages of a
-// videoke songbook. Plain text on purpose, so it can be restyled later.
-// The last card holds the one button on this part of the page.
-export function SongbookIntro({ isSignedIn }: { isSignedIn: boolean }) {
+// The songbook intro, shown to signed-out visitors as a carousel:
+// one card at a time, like turning the pages of a videoke songbook.
+// Order: cover, hook, why, 0001 to 0004, then 0615 with the one button.
+// Each direct child below is one slide.
+export function SongbookIntro() {
   return (
-    <section className="songbook" aria-label="How Sign my Singer works">
-      <div className="songbook-cover">
+    <SongbookCarousel label="How Sign my Singer works">
+      {/* Slide 1: the cover. */}
+      <div className={`songbook-cover ${styles.card}`}>
         {/* Decoration only: the small print on a cassette label. */}
         <p className="tape-meta" aria-hidden="true">
           <span>Side A</span>
@@ -26,26 +32,41 @@ export function SongbookIntro({ isSignedIn }: { isSignedIn: boolean }) {
           <span className="tape-reel" />
         </div>
       </div>
-      <ol className="songbook-cards">
-        {SONGBOOK_CARDS.map((card) => (
-          <li key={card.number} className="songbook-card">
-            <span className="songbook-number">{card.number}</span>
-            <h2 className="songbook-title">{card.title}</h2>
-            <p className="songbook-line">{card.line}</p>
-          </li>
-        ))}
-        <li className="songbook-card songbook-card-last">
-          <span className="songbook-number">{SONGBOOK_LAST_CARD.number}</span>
-          <h2 className="songbook-title">{SONGBOOK_LAST_CARD.title}</h2>
-          <p className="songbook-line">{SONGBOOK_LAST_CARD.line}</p>
-          {/* Signed-in visitors already joined, so they go to the next step. */}
-          <Link href={isSignedIn ? "/onboarding" : "/sign-up"} className="btn">
-            {isSignedIn
-              ? SONGBOOK_LAST_CARD.buttonSignedIn
-              : SONGBOOK_LAST_CARD.button}
-          </Link>
-        </li>
-      </ol>
-    </section>
+
+      {/* Slide 2: the hook. */}
+      <div className={`songbook-card ${styles.card}`}>
+        <p className={`songbook-title ${styles.hook}`}>{SONGBOOK_HOOK}</p>
+      </div>
+
+      {/* Slide 3: why this exists, in the owner's words, signed by her. */}
+      <div className={`songbook-card ${styles.card}`}>
+        <p className="songbook-line">{SONGBOOK_WHY.line}</p>
+        <p className={styles.signed}>
+          {SONGBOOK_WHY.signedBy}{" "}
+          <span aria-hidden="true" className={styles.heart}>
+            ♥
+          </span>
+        </p>
+      </div>
+
+      {/* Slides 4 to 7: the four numbered cards. */}
+      {SONGBOOK_CARDS.map((card) => (
+        <div key={card.number} className={`songbook-card ${styles.card}`}>
+          <span className="songbook-number">{card.number}</span>
+          <h2 className="songbook-title">{card.title}</h2>
+          <p className="songbook-line">{card.line}</p>
+        </div>
+      ))}
+
+      {/* Last slide: the one button, which leads to sign-up. */}
+      <div className={`songbook-card songbook-card-last ${styles.card}`}>
+        <span className="songbook-number">{SONGBOOK_LAST_CARD.number}</span>
+        <h2 className="songbook-title">{SONGBOOK_LAST_CARD.title}</h2>
+        <p className="songbook-line">{SONGBOOK_LAST_CARD.line}</p>
+        <Link href="/sign-up" className="btn">
+          {SONGBOOK_LAST_CARD.button}
+        </Link>
+      </div>
+    </SongbookCarousel>
   );
 }

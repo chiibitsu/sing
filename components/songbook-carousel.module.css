@@ -1,0 +1,125 @@
+/* Styles for the front-page carousel only.
+   The cassette look itself (colours, labels) still comes from globals.css. */
+
+/* The dark tape shell: centred, and never wider than about 560px,
+   so it looks right on a laptop as well as a phone. */
+.carousel {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+/* The row of cards. It scrolls sideways and always stops on a whole card. */
+.track {
+  display: flex;
+  align-items: stretch; /* every card as tall as the tallest one */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  border-radius: 0.5rem;
+  scrollbar-width: none; /* hide the scrollbar; the dots show the place */
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* One slide fills the whole view, so only one card shows at a time. */
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* The card inside a slide fills it, so all cards are the same height. */
+.card {
+  width: 100%;
+  min-height: 15rem;
+  justify-content: center;
+}
+
+/* The hook sentence: a little bigger, with no ruled line under it. */
+.hook {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  border-bottom: 0;
+}
+
+/* The signed name on the "why" card: right-aligned handwriting. */
+.signed {
+  width: 100%;
+  margin-top: 0.25rem;
+  text-align: right;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-family: "Bradley Hand", "Comic Sans MS", "Segoe Print", cursive;
+}
+.heart {
+  font-size: 0.85em;
+  color: var(--orange-text);
+}
+
+/* Previous button, dots, next button, in one row under the cards. */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--label);
+  color: var(--shell);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.125rem;
+}
+/* Each dot is a small circle inside a bigger tap area, easy to hit on a phone. */
+.dot {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.dot::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  border: 2px solid var(--label);
+}
+.dotCurrent::before {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+/* The quiet link under the carousel. */
+.quietLink {
+  align-self: center;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  opacity: 0.8;
+}
+.quietLink:hover {
+  opacity: 1;
+}
