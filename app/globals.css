@@ -224,6 +224,10 @@ main {
 
   /* ---- CASSETTE: the header. Reads like the top edge of a tape. ---- */
   .site-header {
+    /* Stays at the top of the screen while the page scrolls under it. */
+    position: sticky;
+    top: 0;
+    z-index: 30;
     background: var(--shell);
     color: var(--label);
     border-bottom: 5px solid var(--orange);
