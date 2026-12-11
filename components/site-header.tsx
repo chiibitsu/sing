@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getViewer } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth/actions";
+import { OutbidNotice } from "@/components/outbid-notice";
 
 export async function SiteHeader() {
   const { user, profile } = await getViewer();
@@ -39,6 +40,10 @@ export async function SiteHeader() {
           </>
         )}
       </nav>
+      {/* News for a signed-in person: "you were outbid and made coins". */}
+      {user && profile ? (
+        <OutbidNotice userId={user.id} seenAt={profile.outbid_seen_at} />
+      ) : null}
     </header>
   );
 }
