@@ -42,7 +42,7 @@ export function SingersBoard({ profiles }: { profiles: BoardProfile[] }) {
                   ? DISCOVER_ME_FIRST
                   : singer.held_by
                     ? signedTo(nameOf(holder?.stage_name))
-                    : "Free to sign"}
+                    : "Sign me"}
               </span>
               <span className="board-value" aria-label={`Value ${singer.value}`}>
                 {singer.value}
