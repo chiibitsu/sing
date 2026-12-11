@@ -147,64 +147,114 @@ body {
   .songbook :focus-visible {
     outline-color: var(--yellow);
   }
+  /* ---- STICKERS: the boards. Each row is a sticker from a 90s album. ---- */
   .boards {
-    @apply flex flex-col gap-3;
+    @apply flex flex-col gap-4;
   }
   .boards-heading {
-    @apply text-xl font-bold;
+    @apply text-2xl font-extrabold;
   }
+  /* The two tabs are small round stickers; the current one is yellow. */
   .board-tabs {
-    @apply flex gap-2 border-b border-black/10;
+    @apply flex flex-wrap gap-2;
   }
   .board-tab {
-    @apply -mb-px border-b-2 border-transparent px-3 py-2 font-semibold opacity-70;
+    @apply rounded-full bg-white px-4 py-1.5 font-bold;
+    border: 3px solid var(--ink);
   }
   .board-tab-current {
-    @apply opacity-100;
-    border-color: var(--accent);
+    background: var(--yellow);
+    box-shadow: 3px 3px 0 var(--ink);
   }
   .board {
-    @apply flex flex-col gap-2;
+    @apply flex flex-col gap-3 px-1;
   }
+  /* One sticker: thick indigo outline, round corners, flat colour. */
   .board-row {
-    @apply flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-black/10 bg-white px-4 py-3 hover:border-black/40;
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl px-4 py-3;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+  }
+  /* Colours take turns: yellow, cyan, pink. */
+  .board > li:nth-child(3n + 2) > .board-row {
+    background: var(--cyan);
+  }
+  .board > li:nth-child(3n) > .board-row {
+    background: var(--pink-fill);
+  }
+  /* Hovering lifts the sticker with a hard-edged shadow (no blur). */
+  .board-row:hover,
+  .board-row:focus-visible {
+    box-shadow: 4px 4px 0 var(--ink);
   }
   .board-rank {
-    @apply w-6 font-mono text-sm opacity-70;
+    @apply w-6 font-mono text-sm font-bold;
   }
   .board-who {
     @apply flex min-w-0 flex-1 flex-col;
   }
   .board-name {
-    @apply font-bold;
+    @apply text-lg font-extrabold;
   }
   .board-location {
-    @apply text-sm opacity-70;
-  }
-  .board-status {
     @apply text-sm;
   }
-  .board-value {
-    @apply min-w-12 text-right text-lg font-bold tabular-nums;
+  .board-status {
+    @apply text-sm font-semibold;
+  }
+  /* The value is a price tag: indigo pill, yellow number. */
+  .board-value,
+  .singer-value {
+    @apply inline-block min-w-12 rounded-full px-3 py-0.5 text-center text-lg font-extrabold tabular-nums;
+    background: var(--ink);
+    color: var(--yellow);
   }
   .board-empty {
-    @apply rounded-lg border border-dashed border-black/20 px-4 py-6 text-center;
+    @apply rounded-2xl bg-white px-4 py-6 text-center font-semibold;
+    border: 3px dashed var(--ink);
   }
+
+  /* ---- STICKERS: the singer profile. ---- */
   .singer-page {
     @apply mx-auto flex w-full max-w-xl flex-col gap-6 px-4 py-10;
   }
+  /* The name and the value each sit on their own sticker. */
+  .singer-facts {
+    @apply flex flex-col gap-1 rounded-2xl bg-white px-4 py-3;
+    border: 3px solid var(--ink);
+  }
+  .singer-page > header.singer-facts {
+    background: var(--yellow);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
   .singer-name {
-    @apply text-3xl font-bold;
+    @apply text-3xl font-extrabold;
   }
   .singer-value {
-    @apply text-2xl font-bold tabular-nums;
-  }
-  .singer-facts {
-    @apply flex flex-col gap-1;
+    @apply ml-1 text-2xl;
   }
   .singer-section-title {
-    @apply text-lg font-bold;
+    @apply text-lg font-extrabold;
   }
+
+  /* Stickers sit a little crooked, like they were stuck on by hand.
+     Switched off for anyone whose device asks for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .board > li:nth-child(odd) > .board-row {
+      transform: rotate(-1deg);
+    }
+    .board > li:nth-child(even) > .board-row {
+      transform: rotate(1deg);
+    }
+    .board-tab-current {
+      transform: rotate(-2deg);
+    }
+    .singer-page > header.singer-facts {
+      transform: rotate(-1deg);
+    }
+  }
+
   /* CASSETTE: news inside the header, on a cream label. */
   .outbid-notice {
     @apply mx-auto flex w-full max-w-3xl flex-col items-start gap-2 px-4 pb-3;
