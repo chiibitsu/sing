@@ -3,6 +3,11 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.5.1 (2026-12-11) Two last results, inside the two hours
+
+- Password reset, tested by hand on the live site: it works.
+- Sign out now answers the click at once with "Signing out…".
+
 ## 0.5.0 (2026-12-11) Final commit of the two hours
 
 - **Password reset added**, after a real person forgot their password during

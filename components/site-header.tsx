@@ -3,6 +3,7 @@ import { NavLink } from "@/components/nav-link";
 import { getViewer } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth/actions";
 import { OutbidNotice } from "@/components/outbid-notice";
+import { SignOutButton } from "@/components/sign-out-button";
 
 export async function SiteHeader() {
   const { user, profile } = await getViewer();
@@ -34,9 +35,7 @@ export async function SiteHeader() {
                 Get started
               </NavLink>
               <form action={signOut} className="ml-auto md:ml-0">
-                <button type="submit" className="underline">
-                  Sign out
-                </button>
+                <SignOutButton />
               </form>
             </>
           ) : (
