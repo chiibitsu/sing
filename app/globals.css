@@ -29,6 +29,62 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* A little warmth: soft pink and yellow glows in the corners, so wide
+     empty margins on a laptop feel on purpose. Stays fixed while scrolling. */
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgb(253 224 71 / 0.18), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgb(236 72 153 / 0.12), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Page content always sits in the middle, however wide the screen. */
+main {
+  margin-inline: auto;
+}
+
+/* ---- FLOATING NOTES: the faint music symbols behind the page. ---- */
+/* A fixed layer behind all content that never catches clicks. */
+.floating-notes {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Each glyph sits at its own spot, invisible until its fade starts. */
+.floating-note {
+  position: absolute;
+  opacity: 0;
+  line-height: 1;
+  user-select: none;
+  animation-name: note-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+/* Fade in to a faint 0.18, drift a few pixels, then fade out. */
+@keyframes note-float {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-4deg);
+  }
+  50% {
+    opacity: 0.18;
+    transform: translate(6px, -10px) rotate(4deg);
+  }
+}
+/* On phones, only the first 4 show so the layout stays clean. */
+@media (max-width: 767px) {
+  .floating-note:nth-child(n + 5) {
+    display: none;
+  }
+}
+/* If the device asks for less motion: no animation, shown still and faint. */
+@media (prefers-reduced-motion: reduce) {
+  .floating-note {
+    animation: none;
+    opacity: 0.1;
+  }
 }
 
 /* ---- STICKERS: buttons, form boxes, cards and messages, used on every page. ---- */
