@@ -20,3 +20,8 @@ Corrected during the foundation: the first migration included a draft of the
 signing function. The plan says signing tests come first and fail first, so a
 second migration removes the draft. It returns on the signing branch, after
 its tests are committed red.
+
+## Cuts
+
+- **Replace a clip in one step** (a Should, first in the cut order): cut at
+  the end of the clips lane. Delete and upload again does the same job.
