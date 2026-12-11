@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { SongbookCoverLine } from "@/components/songbook-cover-line";
 import {
-  COVER_JOBS,
   SONGBOOK_CARDS,
   SONGBOOK_COVER,
   SONGBOOK_LAST_CARD,
@@ -14,11 +14,7 @@ export function SongbookIntro({ isSignedIn }: { isSignedIn: boolean }) {
     <section className="songbook" aria-label="How Sign my Singer works">
       <div className="songbook-cover">
         <h1 className="songbook-cover-title">{SONGBOOK_COVER.title}</h1>
-        <p className="songbook-cover-line">
-          {SONGBOOK_COVER.before}
-          {COVER_JOBS[0]}
-          {SONGBOOK_COVER.after}
-        </p>
+        <SongbookCoverLine />
       </div>
       <ol className="songbook-cards">
         {SONGBOOK_CARDS.map((card) => (
