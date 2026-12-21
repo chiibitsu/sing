@@ -1,14 +1,22 @@
 // Takes one still picture out of a video, in the browser.
 // Best effort: some phones hand back nothing, and then the answer is null
 // and the singer simply has no cover.
+//
+// The video is either a file the singer just chose or recorded, or the web
+// address of a clip that is already up. For an address, the browser must be
+// allowed to read the picture back, so the video is asked for in the open
+// ("anonymous") way that storage permits.
 
 import { COVER_MIME, COVER_QUALITY, coverMoment, coverSize } from "@/lib/covers";
 
 const GIVE_UP_AFTER_MS = 8000;
+// A clip that is already up has to travel first, so it gets longer.
+const GIVE_UP_AFTER_MS_FOR_AN_ADDRESS = 20000;
 
-export function grabCover(video: Blob): Promise<Blob | null> {
+export function grabCover(video: Blob | string): Promise<Blob | null> {
   return new Promise((resolve) => {
-    const url = URL.createObjectURL(video);
+    const fromAddress = typeof video === "string";
+    const url = fromAddress ? video : URL.createObjectURL(video);
     const player = document.createElement("video");
     let done = false;
     const finish = (cover: Blob | null) => {
@@ -17,10 +25,13 @@ export function grabCover(video: Blob): Promise<Blob | null> {
       window.clearTimeout(timer);
       player.removeAttribute("src");
       player.load();
-      URL.revokeObjectURL(url);
+      if (!fromAddress) URL.revokeObjectURL(url);
       resolve(cover);
     };
-    const timer = window.setTimeout(() => finish(null), GIVE_UP_AFTER_MS);
+    const timer = window.setTimeout(
+      () => finish(null),
+      fromAddress ? GIVE_UP_AFTER_MS_FOR_AN_ADDRESS : GIVE_UP_AFTER_MS,
+    );
 
     const draw = () => {
       const size = coverSize(player.videoWidth, player.videoHeight);
@@ -38,6 +49,7 @@ export function grabCover(video: Blob): Promise<Blob | null> {
       }
     };
 
+    if (fromAddress) player.crossOrigin = "anonymous";
     player.preload = "auto";
     player.muted = true;
     player.playsInline = true;

@@ -9,6 +9,9 @@ export const COVER_MIME = "image/jpeg";
 export const COVER_MAX_SIDE = 1200;
 export const COVER_QUALITY = 0.8;
 
+// Said once, when a clip that was already up gets its cover.
+export const COVER_ADDED = "Your shared link now shows a picture from your clip.";
+
 // A singer has one cover, always at this one address. The database refuses
 // any other.
 export function coverPath(userId: string): string {

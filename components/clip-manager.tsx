@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { ClipPlayer } from "@/components/clip-player";
@@ -12,11 +12,12 @@ import {
   clipKind,
   clipPath as newClipPath,
   clipProblem,
+  clipPublicUrl,
   clipRefusal,
   type ClipKind,
 } from "@/lib/clips";
 import { grabCover } from "@/lib/cover-frame";
-import { COVER_BUCKET, COVER_MIME, coverPath } from "@/lib/covers";
+import { COVER_ADDED, COVER_BUCKET, COVER_MIME, coverPath } from "@/lib/covers";
 
 type Notice = { ok: boolean; text: string } | null;
 
@@ -34,6 +35,31 @@ export function ClipManager({
   const fileInput = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState<"checking" | "sending" | "deleting" | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
+
+  // A clip that went up before covers existed has none. The first time its
+  // owner opens this page, make one from the clip that is already up, so
+  // they never have to delete and add it again. Runs once per clip.
+  const coverCheckedFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!clipPath || coverCheckedFor.current === clipPath) return;
+    coverCheckedFor.current = clipPath;
+    const address = clipPublicUrl(clipPath);
+    if (!address) return;
+    void (async () => {
+      try {
+        const supabase = createClient();
+        const { data: mine, error } = await supabase.storage.from(COVER_BUCKET).list(userId);
+        // Only when we are sure there is none: never replace a cover here.
+        if (error || !mine || mine.length > 0) return;
+        const saved = await saveCover(supabase, userId, address);
+        if (saved) {
+          setNotice((current) => current ?? { ok: true, text: COVER_ADDED });
+        }
+      } catch (err) {
+        console.error("Could not check for a cover", err);
+      }
+    })();
+  }, [clipPath, userId]);
 
   // Sends a checked video to storage, then tells the database about it.
   // The database is what pays the first-clip coins, never this page.
@@ -209,13 +235,14 @@ export function ClipManager({
 }
 
 // Takes a still picture from the clip and stores it as the singer's cover.
-// Never gets in the way: if any step fails, the clip is still up and shared
-// links show the plain picture.
+// The clip is a file just chosen or recorded, or the address of one that is
+// already up. Never gets in the way: if any step fails, the clip is still up
+// and shared links show the plain picture. Says whether a cover was saved.
 async function saveCover(
   supabase: ReturnType<typeof createClient>,
   userId: string,
-  video: Blob,
-) {
+  video: Blob | string,
+): Promise<boolean> {
   try {
     const path = coverPath(userId);
     // One cover at one address. Clear the old one first, whether or not a
@@ -223,13 +250,18 @@ async function saveCover(
     // for this one.
     await supabase.storage.from(COVER_BUCKET).remove([path]);
     const cover = await grabCover(video);
-    if (!cover) return;
+    if (!cover) return false;
     const { error } = await supabase.storage
       .from(COVER_BUCKET)
       .upload(path, cover, { contentType: COVER_MIME, upsert: false });
-    if (error) console.error("Could not save the cover", error);
+    if (error) {
+      console.error("Could not save the cover", error);
+      return false;
+    }
+    return true;
   } catch (err) {
     console.error("Could not make the cover", err);
+    return false;
   }
 }
 
