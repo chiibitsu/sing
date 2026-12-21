@@ -3,6 +3,20 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.7.1 (2026-12-22) Covers for clips that were already up
+
+- A clip added before covers existed had none, so its shared link showed
+  the plain picture. Now, the first time its owner opens their clip page,
+  the cover is made from the clip that is already up. No deleting, no
+  adding again. It says so once: "Your shared link now shows a picture
+  from your clip."
+- It only runs when there is no cover at all, and never replaces one.
+- **Tested** in a real browser: a still taken from a clip served from
+  another site the way storage serves it; nothing, and no crash, when
+  reading is not allowed. Live storage was checked to allow the reading.
+  **Not tested:** the signed-in page doing it end to end, and a real
+  QuickTime clip. A browser that cannot play a clip cannot take its still.
+
 ## 0.7.0 (2026-12-22) A cover picture for shared links
 
 - When a singer adds a clip, their browser takes one still from it (one
