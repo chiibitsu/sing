@@ -204,6 +204,44 @@ describe("signing a singer", () => {
     await expect(add(`${other}/sneaky.mp4`)).rejects.toThrow(/row-level security/);
   });
 
+  it("7c. you can add and see your own cover picture, and nobody else's", async () => {
+    const me = await newUser(db, "cover");
+    const other = await newUser(db, "cover-other");
+    const add = (name: string) =>
+      actAs(db, me, async () => {
+        await db.query("insert into storage.objects (bucket_id, name) values ('covers', $1)", [name]);
+      });
+    // The one allowed file goes in.
+    await add(`${me}/cover.jpg`);
+    // Any other name, any other folder: refused.
+    await expect(add(`${me}/second.jpg`)).rejects.toThrow(/row-level security/);
+    await expect(add(`${other}/cover.jpg`)).rejects.toThrow(/row-level security/);
+    // You can see your own cover file and not someone else's.
+    await db.query("insert into storage.objects (bucket_id, name) values ('covers', $1)", [`${other}/cover.jpg`]);
+    const seen = await actAs(db, me, async () =>
+      (await db.query("select name from storage.objects where bucket_id = 'covers' order by name")).rows.map(
+        (row) => row.name as string,
+      ),
+    );
+    expect(seen).toEqual([`${me}/cover.jpg`]);
+    // Removing goes through the storage service, and the database refuses a
+    // direct delete from a test. So the remove rule is checked by its
+    // wording: it must cover exactly the files the "see" rule covers.
+    const rules = await db.query(
+      `select policyname, qual from pg_policies
+       where schemaname = 'storage' and tablename = 'objects'
+         and policyname in ('Singers see their own cover file', 'Singers remove their own cover')`,
+    );
+    expect(rules.rows).toHaveLength(2);
+    expect(rules.rows[0].qual).toBe(rules.rows[1].qual);
+    expect(rules.rows[0].qual).toMatch(/covers/);
+    expect(rules.rows[0].qual).toMatch(/cover\.jpg/);
+    // A cover never counts as a clip: the clip folder rule is untouched.
+    await actAs(db, me, async () => {
+      await db.query("insert into storage.objects (bucket_id, name) values ('clips', $1)", [`${me}/clip.mp4`]);
+    });
+  });
+
   it("8. the profile reward is paid once, however many times it is claimed", async () => {
     const me = await newUser(db, "profile");
     const claim = () =>
