@@ -3,6 +3,24 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.7.0 (2026-12-22) A cover picture for shared links
+
+- When a singer adds a clip, their browser takes one still from it (one
+  second in, so it is not a black first frame) and saves it as their cover.
+  A shared profile link shows that cover behind the singer's name.
+- Deleting the clip deletes the cover. A cover left behind is never shown.
+- If the still cannot be taken, the clip still goes up and the link shows
+  the plain picture. Singers who added a clip before this have no cover
+  until they add a clip again.
+- **Database:** one new migration, a `covers` storage bucket (JPEG, 1 MB)
+  where a singer can only add and remove their own one file. Database test
+  7c covers it; 17 database tests in total.
+- 10 new unit tests (82 in total). **Tested** against a stand-in database
+  and storage on my side: the rule (seen failing without the migration,
+  then passing), the still taken in a real browser, and the picture.
+  **Not tested:** the live database and storage, and a real phone. An
+  iPhone is the likeliest place for the still to come back empty.
+
 ## 0.6.0 (2026-12-22) Share a singer's profile
 
 - A **Share** button on every singer's page: "Share my profile" on your own,

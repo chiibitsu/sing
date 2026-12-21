@@ -15,6 +15,8 @@ import {
   clipRefusal,
   type ClipKind,
 } from "@/lib/clips";
+import { grabCover } from "@/lib/cover-frame";
+import { COVER_BUCKET, COVER_MIME, coverPath } from "@/lib/covers";
 
 type Notice = { ok: boolean; text: string } | null;
 
@@ -73,6 +75,9 @@ export function ClipManager({
         setNotice({ ok: false, text: clipRefusal(result?.code) });
         return;
       }
+
+      // The clip is safely up. Now its cover picture, for shared links.
+      await saveCover(supabase, userId, video);
 
       const reward = result.reward ?? 0;
       setNotice({
@@ -134,6 +139,11 @@ export function ClipManager({
         // The clip is already off the site; only the stored file lingers.
         if (removeError) console.error("Could not remove the clip file", removeError);
       }
+      // The cover goes with the clip it was taken from.
+      const { error: coverError } = await supabase.storage
+        .from(COVER_BUCKET)
+        .remove([coverPath(userId)]);
+      if (coverError) console.error("Could not remove the cover", coverError);
       setNotice({ ok: true, text: "Your clip is deleted. You can add a new one any time." });
       router.refresh();
     } catch (err) {
@@ -196,6 +206,29 @@ export function ClipManager({
       ) : null}
     </div>
   );
+}
+
+// Takes a still picture from the clip and stores it as the singer's cover.
+// Never gets in the way: if any step fails, the clip is still up and shared
+// links show the plain picture.
+async function saveCover(
+  supabase: ReturnType<typeof createClient>,
+  userId: string,
+  video: Blob,
+) {
+  try {
+    const cover = await grabCover(video);
+    if (!cover) return;
+    const path = coverPath(userId);
+    // One cover at one address: clear the old one, then add the new one.
+    await supabase.storage.from(COVER_BUCKET).remove([path]);
+    const { error } = await supabase.storage
+      .from(COVER_BUCKET)
+      .upload(path, cover, { contentType: COVER_MIME, upsert: false });
+    if (error) console.error("Could not save the cover", error);
+  } catch (err) {
+    console.error("Could not make the cover", err);
+  }
 }
 
 // Asks the browser how long a video is, in seconds, without uploading it.

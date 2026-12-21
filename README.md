@@ -37,6 +37,7 @@ I built this in a timed two hours. These are the plain facts.
 - A leaderboard page with two tabs (singers, scouts), singer profiles with "discovered by" and roster, and the outbid notice.
 - Plain-words messages after every action and every refusal.
 - A share button on every singer's page, and a link preview with the singer's name. Added after the two hours; not yet tried on a real phone.
+- A cover picture for shared links: a still taken from the clip when it is added. Added after the two hours; not yet tried on a real phone.
 
 **Incomplete**
 
@@ -110,7 +111,7 @@ The five levels from the plan, and what exists at each:
 | Level | What exists |
 |---|---|
 | 1. Static | Types, lint and build on every push. Two public tools of mine, [gates](https://github.com/Chiibitsu-Labs/gates) and [security-checks](https://github.com/Chiibitsu-Labs/security-checks), called by commit. None of their code is copied here. |
-| 2. Unit | 72 tests in `tests/unit`: the rise, the split, coins conserved over a long bidding war, the board ranking, the clip rules, the messages and the share link. |
+| 2. Unit | 82 tests in `tests/unit`: the rise, the split, coins conserved over a long bidding war, the board ranking, the clip rules, the messages, the share link and the cover picture. |
 | 3. Integration | `tests/db/signing.test.ts`: the signing rules against a real database. |
 | 4. End to end | Not in two hours. |
 | 5. Human | Me, on the live site: the by-hand list below. |

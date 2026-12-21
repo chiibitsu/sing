@@ -204,6 +204,33 @@ describe("signing a singer", () => {
     await expect(add(`${other}/sneaky.mp4`)).rejects.toThrow(/row-level security/);
   });
 
+  it("7c. you can add and remove your own cover picture, and nobody else's", async () => {
+    const me = await newUser(db, "cover");
+    const other = await newUser(db, "cover-other");
+    const add = (name: string) =>
+      actAs(db, me, async () => {
+        await db.query("insert into storage.objects (bucket_id, name) values ('covers', $1)", [name]);
+      });
+    // The one allowed file goes in.
+    await add(`${me}/cover.jpg`);
+    // Any other name, any other folder: refused.
+    await expect(add(`${me}/second.jpg`)).rejects.toThrow(/row-level security/);
+    await expect(add(`${other}/cover.jpg`)).rejects.toThrow(/row-level security/);
+    // Someone else's cover cannot be removed; your own can, and then added again.
+    await db.query("insert into storage.objects (bucket_id, name) values ('covers', $1)", [`${other}/cover.jpg`]);
+    const remove = (name: string) =>
+      actAs(db, me, async () =>
+        (await db.query("delete from storage.objects where bucket_id = 'covers' and name = $1", [name])).rowCount,
+      );
+    expect(await remove(`${other}/cover.jpg`)).toBe(0);
+    expect(await remove(`${me}/cover.jpg`)).toBe(1);
+    await add(`${me}/cover.jpg`);
+    // A cover never counts as a clip: the clip folder rule is untouched.
+    await actAs(db, me, async () => {
+      await db.query("insert into storage.objects (bucket_id, name) values ('clips', $1)", [`${me}/clip.mp4`]);
+    });
+  });
+
   it("8. the profile reward is paid once, however many times it is claimed", async () => {
     const me = await newUser(db, "profile");
     const claim = () =>
