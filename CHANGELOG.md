@@ -20,6 +20,11 @@ logged here the moment it happens.
   then passing), the still taken in a real browser, and the picture.
   **Not tested:** the live database and storage, and a real phone. An
   iPhone is the likeliest place for the still to come back empty.
+- **A miss, said plainly:** the first version of test 7c removed a cover
+  with a direct database delete. The real database refuses that (only the
+  storage service may delete files), so the test failed in the checks while
+  my stand-in let it pass. The rule itself was not wrong. The test now
+  checks adding, seeing, and that the remove rule matches the see rule.
 
 ## 0.6.0 (2026-12-22) Share a singer's profile
 
