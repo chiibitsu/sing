@@ -3,6 +3,19 @@
 Semantic versioning. One entry per merge. Every cut made during the build is
 logged here the moment it happens.
 
+## 0.6.0 (2026-12-22) Share a singer's profile
+
+- A **Share** button on every singer's page: "Share my profile" on your own,
+  "Share this singer" on anyone else's. A phone opens its own share sheet;
+  a laptop copies the link and says so; if neither works, the link is shown
+  to copy by hand.
+- A shared link now shows the singer's name, one line about them, and a
+  picture with their name on it, instead of the site's general one.
+- 13 new unit tests (72 in total). The button was also driven in a real
+  browser against a stand-in database, down each of its paths. **Not tested:**
+  the live site, a real phone's share sheet, and how each chat app draws the
+  preview.
+
 ## 0.5.1 (2026-12-11) Two last results, inside the two hours
 
 - Password reset, tested by hand on the live site: it works.

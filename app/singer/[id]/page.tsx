@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getViewer, type Clip, type Profile } from "@/lib/supabase/server";
 import { ClipPlayer } from "@/components/clip-player";
+import { ShareButton } from "@/components/share-button";
 import { SignButton } from "@/components/sign-button";
 import {
   BACK_TO_BOARD,
@@ -11,6 +13,7 @@ import {
   nameOf,
   signedTo,
 } from "@/lib/messages";
+import { profilePath, shareLine, shareTitle } from "@/lib/share";
 
 // What we show about other people here. Their coin balance is left out.
 type PublicProfile = Pick<
@@ -24,6 +27,37 @@ const PUBLIC_FIELDS = "id, stage_name, location, book_me, value, held_by, discov
 // Ids are long codes in a fixed shape. Anything else can't be a singer, so
 // we skip asking the database and show the friendly not-found.
 const ID_SHAPE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// What a shared link to this page shows in a chat or a post: the singer's
+// name as the heading, and one line about them. The picture is made next
+// door, in opengraph-image.tsx.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  if (!ID_SHAPE.test(id)) return {};
+  const { supabase } = await getViewer();
+  const { data: singer } = await supabase
+    .from("profiles")
+    .select("id, stage_name, location, value")
+    .eq("id", id)
+    .maybeSingle<Pick<Profile, "id" | "stage_name" | "location" | "value">>();
+  if (!singer) return {};
+  const title = shareTitle(singer.stage_name);
+  const description = shareLine({
+    stageName: singer.stage_name,
+    location: singer.location,
+    value: singer.value,
+  });
+  return {
+    title,
+    description,
+    openGraph: { title, description, url: profilePath(singer.id), type: "profile" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
 
 // A singer's page. Anyone can see it, signed in or not.
 export default async function SingerPage({ params }: { params: Promise<{ id: string }> }) {
@@ -129,6 +163,18 @@ export default async function SingerPage({ params }: { params: Promise<{ id: str
         isSelf={isSelf}
         isHolder={isHolder}
         isUnsigned={isUnsigned}
+      />
+
+      {/* Anyone can pass this page on. The singer's own button says "my". */}
+      <ShareButton
+        singerId={singer.id}
+        title={shareTitle(singer.stage_name)}
+        line={shareLine({
+          stageName: singer.stage_name,
+          location: singer.location,
+          value: singer.value,
+        })}
+        isSelf={isSelf}
       />
 
       {/* Flex without bragging: the roster and discoveries speak for themselves. */}
