@@ -217,11 +217,13 @@ async function saveCover(
   video: Blob,
 ) {
   try {
+    const path = coverPath(userId);
+    // One cover at one address. Clear the old one first, whether or not a
+    // new one can be made: a cover from an earlier clip must never stand in
+    // for this one.
+    await supabase.storage.from(COVER_BUCKET).remove([path]);
     const cover = await grabCover(video);
     if (!cover) return;
-    const path = coverPath(userId);
-    // One cover at one address: clear the old one, then add the new one.
-    await supabase.storage.from(COVER_BUCKET).remove([path]);
     const { error } = await supabase.storage
       .from(COVER_BUCKET)
       .upload(path, cover, { contentType: COVER_MIME, upsert: false });

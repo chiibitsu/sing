@@ -25,6 +25,10 @@ logged here the moment it happens.
   storage service may delete files), so the test failed in the checks while
   my stand-in let it pass. The rule itself was not wrong. The test now
   checks adding, seeing, and that the remove rule matches the see rule.
+- **From the outside review (Codex):** an old cover could outlive its clip.
+  If removing a cover failed on delete and the next clip's still could not
+  be taken, the old cover stayed. The old cover is now cleared before the
+  new still is tried, not after.
 
 ## 0.6.0 (2026-12-22) Share a singer's profile
 
